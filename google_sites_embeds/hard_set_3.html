@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UP TGT 2026 — Hard Level — Set 3</title>
+<style>:root{--primary:#1a4b8c;--primary-dark:#103260;--primary-light:#e8f0fe;--accent:#0f766e;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--green:#16a34a;--green-bg:#dcfce7;--red:#dc2626;--red-bg:#fee2e2;--purple:#7c3aed;--amber-bg:#fef3c7;--gray-bg:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Devanagari','Nirmala UI','Segoe UI',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.app-shell{max-width:1180px;margin:0 auto;padding:12px}
+.hidden{display:none!important}
+.exam-header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(15,23,42,.12);margin-bottom:12px}
+.exam-title-wrap h1{margin:0;font-size:1.12rem;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.exam-title-wrap p{margin:3px 0 0;font-size:.84rem;color:#dbeafe}
+.lvl-badge{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;display:inline-block}
+.header-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.candidate-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600}
+.timer-box{background:#fff;color:var(--primary-dark);padding:6px 14px;border-radius:8px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.timer-box.warning{background:var(--amber-bg);color:#92400e;border:1px solid #f59e0b}
+.timer-box.danger{background:var(--red-bg);color:#991b1b;border:1px solid var(--red);animation:pulseTimer 1s infinite}
+@keyframes pulseTimer{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.btn{border:none;border-radius:7px;padding:9px 14px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .15s,transform .1s,opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover:not(:disabled){background:#15803d}
+.btn-purple{background:var(--purple);color:#fff}.btn-purple:hover:not(:disabled){background:#6d28d9}
+.btn-danger{background:var(--red);color:#fff}.btn-danger:hover:not(:disabled){background:#b91c1c}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}.btn-outline:hover:not(:disabled){background:#f8fafc;border-color:#94a3b8}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.intro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+.stat-tile{background:var(--primary-light);border:1px solid #bfdbfe;border-radius:8px;padding:11px;text-align:center}
+.stat-tile .stat-val{font-size:1.2rem;font-weight:800;color:var(--primary-dark)}
+.stat-tile .stat-lbl{font-size:.79rem;color:var(--muted);margin-top:2px}
+.two-col-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.section-heading{font-size:1rem;font-weight:700;color:var(--primary-dark);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--primary-light)}
+.inst-list{margin:0;padding-left:18px;font-size:.89rem;color:#1e293b}
+.inst-list li{margin-bottom:7px}
+.legend-list{display:flex;flex-direction:column;gap:9px;font-size:.85rem}
+.legend-item{display:flex;align-items:center;gap:10px}
+.q-badge{width:32px;height:30px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;position:relative;border:1px solid transparent}
+.st-not-visited{background:var(--gray-bg);color:#334155;border-color:#cbd5e1}
+.st-not-answered{background:var(--red);color:#fff;border-radius:5px 5px 12px 12px}
+.st-answered{background:var(--green);color:#fff;border-radius:12px 12px 5px 5px}
+.st-marked{background:var(--purple);color:#fff;border-radius:50%}
+.st-answered-marked{background:var(--purple);color:#fff;border-radius:50%}
+.st-answered-marked::after{content:"✓";position:absolute;bottom:-3px;right:-3px;width:14px;height:14px;background:var(--green);color:#fff;border:1.5px solid #fff;border-radius:50%;font-size:9px;line-height:11px;text-align:center;font-weight:800}
+.start-box{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.name-input-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name-input-group label{font-size:.89rem;font-weight:600}
+.name-input-group input{padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-family:inherit;min-width:210px}
+.agree-label{display:flex;align-items:flex-start;gap:8px;font-size:.89rem;font-weight:600;cursor:pointer;margin:8px 0}
+.agree-label input{margin-top:4px;width:17px;height:17px;cursor:pointer}
+.unit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.unit-tab{background:#fff;border:1px solid var(--border);color:var(--muted);padding:7px 13px;border-radius:7px;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit}
+.unit-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cbt-workspace{display:grid;grid-template-columns:1fr 310px;gap:14px;align-items:start}
+.question-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.q-topbar{background:#f8fafc;border-bottom:1px solid var(--border);padding:11px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.q-number-badge{font-weight:700;font-size:.97rem;color:var(--primary-dark)}
+.q-unit-tag{background:var(--primary-light);color:var(--primary-dark);padding:3px 9px;border-radius:999px;font-size:.77rem;font-weight:600}
+.q-marks-tag{font-size:.79rem;font-weight:700;color:var(--accent);background:#ccfbf1;padding:3px 9px;border-radius:999px}
+.q-body{padding:18px 18px 10px}
+.q-text{font-size:1.02rem;font-weight:600;color:var(--text);margin:0 0 16px;white-space:pre-line}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-card{border:1.5px solid var(--border);border-radius:8px;padding:11px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .15s,background-color .15s;background:#fff}
+.option-card:hover{border-color:var(--primary);background:#f8fafc}
+.option-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.option-card input[type=radio]{margin-top:4px;width:17px;height:17px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.option-label-key{font-weight:700;color:var(--primary-dark);min-width:26px}
+.q-actions{background:#f8fafc;border-top:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.q-actions-left,.q-actions-right{display:flex;flex-wrap:wrap;gap:8px}
+.palette-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.palette-title{font-size:.94rem;font-weight:700;color:var(--primary-dark);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.palette-counts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;font-size:.77rem}
+.p-count-box{display:flex;align-items:center;gap:6px;background:#f8fafc;padding:5px 7px;border-radius:6px;border:1px solid #e2e8f0}
+.p-count-num{width:22px;height:22px;font-size:.74rem}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.p-btn{height:36px;width:100%;cursor:pointer;font-family:inherit;transition:transform .1s}
+.p-btn:hover{transform:translateY(-1px)}
+.p-btn.current-q{outline:2.5px solid #0f172a;outline-offset:2px}
+.result-hero{display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px;margin-bottom:16px}
+.score-box{background:linear-gradient(145deg,var(--primary-dark),var(--primary));color:#fff;border-radius:10px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.score-big{font-size:2.4rem;font-weight:800;line-height:1.1}
+.score-sub{font-size:.9rem;color:#dbeafe;margin-top:4px}
+.remark-pill{display:inline-block;margin:12px auto 0;padding:5px 12px;border-radius:999px;font-size:.84rem;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric-card{border:1px solid var(--border);border-radius:8px;padding:11px;background:#fff;text-align:center}
+.metric-val{font-size:1.3rem;font-weight:800}
+.metric-lbl{font-size:.79rem;color:var(--muted)}
+.unit-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.unit-table th,.unit-table td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+.unit-table th{background:#f8fafc;color:var(--primary-dark);font-weight:700}
+.unit-table td:first-child,.unit-table th:first-child{text-align:left}
+.review-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+.filter-pill{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit}
+.filter-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.review-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:12px}
+.review-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rev-q-text{font-weight:700;margin-bottom:8px;white-space:pre-line}
+.status-chip{padding:3px 10px;border-radius:999px;font-size:.77rem;font-weight:700}
+.chip-correct{background:var(--green-bg);color:#166534}
+.chip-wrong{background:var(--red-bg);color:#991b1b}
+.chip-skip{background:var(--gray-bg);color:#334155}
+.rev-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rev-opt{border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:.87rem;background:#fff}
+.rev-opt.is-correct{background:var(--green-bg);border-color:var(--green);color:#14532d;font-weight:600}
+.rev-opt.is-wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;font-weight:600}
+.exp-box{background:#f8fafc;border-left:4px solid var(--primary);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.87rem;color:#1e293b;white-space:pre-line}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(15,23,42,.25)}
+.modal-box h3{margin:0 0 10px;font-size:1.08rem;color:var(--primary-dark)}
+.modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px;font-size:.87rem}
+.modal-stat-row{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.intro-grid{grid-template-columns:repeat(2,1fr)}.two-col-intro,.cbt-workspace,.result-hero,.rev-options{grid-template-columns:1fr}}
+@media(max-width:520px){.metrics-grid{grid-template-columns:repeat(2,1fr)}.q-actions{flex-direction:column;align-items:stretch}.q-actions-left,.q-actions-right{width:100%}.q-actions .btn{flex:1}}
+@media print{body{background:#fff}.no-print{display:none!important}.card,.review-card{box-shadow:none;break-inside:avoid}}</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="exam-header">
+<div class="exam-title-wrap">
+<h1>UP TGT 2026 (Advt. 07/2026) — Hard Level — Set 3 <span class="lvl-badge" style="background:#ffedd5;color:#c2410c">Hard Level</span></h1>
+<p>उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) GS &amp; GK ऑनलाइन CBT अभ्यास परीक्षा</p>
+</div>
+<div class="header-meta">
+<span id="hdrCandidate" class="candidate-pill hidden">अभ्यर्थी: अतिथि</span>
+<span id="hdrTimer" class="timer-box hidden">⏱ 30:00</span>
+<button id="hdrSubmitBtn" type="button" class="btn btn-danger hidden no-print">Submit Test</button>
+</div>
+</header>
+<section id="screenIntro" class="card">
+<div class="intro-grid">
+<div class="stat-tile"><div class="stat-val">30 प्रश्न</div><div class="stat-lbl">कुल बहुविकल्पीय प्रश्न</div></div>
+<div class="stat-tile"><div class="stat-val">90 अंक</div><div class="stat-lbl">अधिकतम अंक</div></div>
+<div class="stat-tile"><div class="stat-val">30 मिनट</div><div class="stat-lbl">सुझाया गया समय</div></div>
+<div class="stat-tile"><div class="stat-val">+3 / −1</div><div class="stat-lbl">1/3 Negative Marking</div></div>
+</div>
+<div class="two-col-intro">
+<div>
+<h2 class="section-heading">परीक्षा के महत्वपूर्ण निर्देश (Instructions)</h2>
+<ul class="inst-list">
+<li><strong>सिलेबस विभाजन:</strong> इकाई 1: समसामयिक घटनाएँ (1–8), इकाई 2: इतिहास/संविधान/अर्थव्यवस्था/भूगोल (9–20), इकाई 3: विज्ञान/स्वास्थ्य/ICT व शिक्षा तकनीक (21–30)।</li>
+<li><strong>मार्किंग नियम:</strong> सही उत्तर पर <strong>+3 अंक</strong> और गलत उत्तर पर <strong>−1 अंक</strong> काटा जाएगा। अनुत्तरित प्रश्न के 0 अंक होंगे।</li>
+<li><strong>समीक्षा नियम:</strong> उत्तर चुनकर <em>"Mark for Review &amp; Next"</em> करने पर वह मूल्यांकन में गिना जाएगा।</li>
+<li><strong>ऑटो-सबमिट:</strong> 30:00 मिनट पूरे होने पर परीक्षा स्वतः सबमिट होकर विस्तृत व्याख्या दिखाएगी।</li>
+</ul>
+</div>
+<div>
+<h2 class="section-heading">प्रश्न पैलेट संकेत (CBT Color Legend)</h2>
+<div class="legend-list">
+<div class="legend-item"><span class="q-badge st-not-visited">1</span><span><strong>Not Visited:</strong> प्रश्न अभी नहीं देखा है।</span></div>
+<div class="legend-item"><span class="q-badge st-not-answered">2</span><span><strong>Not Answered:</strong> देखा है पर उत्तर नहीं दिया।</span></div>
+<div class="legend-item"><span class="q-badge st-answered">3</span><span><strong>Answered:</strong> उत्तर सहेज दिया है।</span></div>
+<div class="legend-item"><span class="q-badge st-marked">4</span><span><strong>Marked for Review:</strong> बिना उत्तर समीक्षा चिह्नित।</span></div>
+<div class="legend-item"><span class="q-badge st-answered-marked">5</span><span><strong>Answered &amp; Marked:</strong> उत्तर सहित समीक्षा चिह्नित (मान्य)।</span></div>
+</div>
+</div>
+</div>
+<div class="start-box">
+<div class="name-input-group"><label for="candidateNameInput">अभ्यर्थी का नाम (वैकल्पिक):</label><input id="candidateNameInput" type="text" maxlength="40" placeholder="अपना नाम लिखें"></div>
+<div><label class="agree-label"><input id="agreeCheckbox" type="checkbox"><span>मैंने सभी निर्देश व निगेटिव मार्किंग (+3 / −1) के नियम पढ़ लिए हैं।</span></label></div>
+<button id="startExamBtn" type="button" class="btn btn-success" disabled>परीक्षा शुरू करें (Start CBT Test) ▶</button>
+</div>
+</section>
+<section id="screenExam" class="hidden">
+<div class="unit-tabs" id="unitTabs">
+<button type="button" class="unit-tab active" data-unit="1">इकाई 1: समसामयिक (1–8)</button>
+<button type="button" class="unit-tab" data-unit="2">इकाई 2: इतिहास/संविधान/भूगोल (9–20)</button>
+<button type="button" class="unit-tab" data-unit="3">इकाई 3: विज्ञान/स्वास्थ्य/ICT (21–30)</button>
+</div>
+<div class="cbt-workspace">
+<div class="question-panel">
+<div class="q-topbar">
+<div><span id="qNumberBadge" class="q-number-badge">प्रश्न 1 / 30</span> <span id="qUnitTag" class="q-unit-tag">इकाई 1</span></div>
+<span class="q-marks-tag">सही: +3.0 | गलत: −1.0</span>
+</div>
+<div class="q-body"><p id="qText" class="q-text"></p><div id="optionsContainer" class="options-list"></div></div>
+<div class="q-actions">
+<div class="q-actions-left"><button id="prevBtn" type="button" class="btn btn-outline">◀ पिछला</button><button id="clearBtn" type="button" class="btn btn-outline">उत्तर हटाएँ</button></div>
+<div class="q-actions-right"><button id="markNextBtn" type="button" class="btn btn-purple">समीक्षा चिह्नित व अगला</button><button id="saveNextBtn" type="button" class="btn btn-primary">सहेजें व अगला ▶</button></div>
+</div>
+</div>
+<aside class="palette-panel">
+<h3 class="palette-title">प्रश्न पैलेट (Question Palette)</h3>
+<div class="palette-counts">
+<div class="p-count-box"><span id="cntAnswered" class="q-badge st-answered p-count-num">0</span><span>Answered</span></div>
+<div class="p-count-box"><span id="cntNotAnswered" class="q-badge st-not-answered p-count-num">0</span><span>Not Ans</span></div>
+<div class="p-count-box"><span id="cntMarked" class="q-badge st-marked p-count-num">0</span><span>Review</span></div>
+<div class="p-count-box"><span id="cntNotVisited" class="q-badge st-not-visited p-count-num">30</span><span>Not Visited</span></div>
+</div>
+<div id="paletteGrid" class="palette-grid"></div>
+<button id="paletteSubmitBtn" type="button" class="btn btn-danger" style="width:100%">परीक्षा सबमिट करें (Submit)</button>
+</aside>
+</div>
+</section>
+<section id="screenResult" class="hidden">
+<div id="timeUpBanner" class="card hidden" style="background:var(--amber-bg);border-color:#f59e0b;margin-bottom:12px;padding:12px 16px"><strong>⏱ समय समाप्त!</strong> 30 मिनट पूरे होने पर परीक्षा स्वतः सबमिट हो गई है।</div>
+<div class="result-hero">
+<div class="score-box">
+<div id="resCandidateLine" style="font-size:.89rem;color:#dbeafe;margin-bottom:6px"></div>
+<div id="resScoreBig" class="score-big">0 / 90</div>
+<div id="resPercentSub" class="score-sub">प्रतिशत: 0.0% | समय: 00:00</div>
+<div id="resRemarkPill" class="remark-pill">परिणाम विश्लेषण</div>
+</div>
+<div class="card">
+<div class="metrics-grid">
+<div class="metric-card"><div id="mCorrect" class="metric-val" style="color:var(--green)">0</div><div class="metric-lbl">सही (+3)</div></div>
+<div class="metric-card"><div id="mWrong" class="metric-val" style="color:var(--red)">0</div><div class="metric-lbl">गलत (−1)</div></div>
+<div class="metric-card"><div id="mSkipped" class="metric-val" style="color:var(--muted)">0</div><div class="metric-lbl">छोड़े (0)</div></div>
+<div class="metric-card"><div id="mAttempted" class="metric-val" style="color:var(--primary)">0 / 30</div><div class="metric-lbl">प्रयास</div></div>
+<div class="metric-card"><div id="mAccuracy" class="metric-val" style="color:var(--accent)">0%</div><div class="metric-lbl">सटीकता</div></div>
+<div class="metric-card"><div id="mTimeTaken" class="metric-val" style="color:var(--purple)">00:00</div><div class="metric-lbl">समय लिया</div></div>
+</div>
+<table class="unit-table"><thead><tr><th>सिलेबस इकाई</th><th>प्रश्न</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>प्राप्त अंक</th></tr></thead><tbody id="unitResultBody"></tbody></table>
+</div>
+</div>
+<div class="card">
+<div class="review-toolbar">
+<div class="filter-pills no-print" id="filterPills">
+<button type="button" class="filter-pill active" data-filter="all">सभी (30)</button>
+<button type="button" class="filter-pill" data-filter="correct">सही</button>
+<button type="button" class="filter-pill" data-filter="wrong">गलत</button>
+<button type="button" class="filter-pill" data-filter="skip">छोड़े गए</button>
+</div>
+<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+<button id="printResultBtn" type="button" class="btn btn-outline">🖨 प्रिंट / PDF</button>
+<button id="retakeBtn" type="button" class="btn btn-primary">↻ पुनः परीक्षा दें</button>
+</div>
+</div>
+<div id="solutionsContainer"></div>
+</div>
+</section>
+</div>
+<div id="submitModal" class="modal-backdrop hidden">
+<div class="modal-box">
+<h3>क्या आप परीक्षा सबमिट करना चाहते हैं?</h3>
+<p style="margin:0;font-size:.89rem;color:var(--muted)">सबमिट करने के बाद उत्तर बदले नहीं जा सकेंगे:</p>
+<div class="modal-stats">
+<div class="modal-stat-row"><strong>उत्तर दिए गए:</strong> <span id="modAnswered">0</span></div>
+<div class="modal-stat-row"><strong>अनुत्तरित / छोड़े:</strong> <span id="modUnattempted">0</span></div>
+<div class="modal-stat-row"><strong>समीक्षा चिह्नित:</strong> <span id="modMarked">0</span></div>
+<div class="modal-stat-row"><strong>शेष समय:</strong> <span id="modTimeLeft">30:00</span></div>
+</div>
+<div class="modal-actions">
+<button id="cancelSubmitBtn" type="button" class="btn btn-outline">परीक्षा जारी रखें</button>
+<button id="confirmSubmitBtn" type="button" class="btn btn-danger">अंतिम सबमिट करें</button>
+</div>
+</div>
+</div>
+<script>(function(){
+"use strict";
+var UNIT_NAMES={1:"इकाई 1: समसामयिक घटनाएँ",2:"इकाई 2: इतिहास, संविधान, अर्थव्यवस्था व भूगोल",3:"इकाई 3: सामान्य विज्ञान, स्वास्थ्य, ICT व शिक्षा तकनीक"};
+var OPT_KEYS=["A","B","C","D"];
+var TOTAL_SECONDS=30*60;
+var QUESTIONS=[{"id":1,"unit":1,"q":"उत्तर प्रदेश बजट 2026–27 में घोषित प्रमुख शैक्षिक एवं युवा कल्याण योजनाओं के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. राज्य के सभी 75 जिलों में प्रति जिला 2 'सीएम मॉडल कंपोजिट स्कूल' तथा प्रति जिला 1 'सीएम अभ्युदय स्कूल' का प्रावधान किया गया है।\n2. रानी लक्ष्मीबाई स्कूटी योजना के लिए ₹400 करोड़ तथा स्वामी विवेकानंद युवा सशक्तिकरण योजना के अंतर्गत 50 लाख टैबलेट/स्मार्टफोन वितरण का लक्ष्य रखा गया है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन सत्य हैं। यूपी बजट 2026–27 में 75 जिलों में 2 सीएम मॉडल कंपोजिट स्कूल व 1 सीएम अभ्युदय स्कूल प्रति जिला, रानी लक्ष्मीबाई स्कूटी योजना (₹400 करोड़) और 50 लाख टैबलेट/स्मार्टफोन वितरण का प्रावधान है।"},{"id":2,"unit":1,"q":"उत्तर प्रदेश के 80 से अधिक भौगोलिक संकेतक (GI Tag) प्राप्त उत्पादों एवं उनके संबंधित जनपदों/क्षेत्रों के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["थारू कढ़ाई (Tharu Embroidery) — लखीमपुर खीरी","संझी कला (Sanjhi Art) — अयोध्या","अमरोहा ढोलक — अमरोहा","कालपी हस्तनिर्मित कागज — जालौन (कालपी)"],"ans":1,"exp":"संझी कला (Sanjhi Art) मथुरा की प्रसिद्ध पारंपरिक कला है जिसे GI टैग प्राप्त है, न कि अयोध्या की। इसके अतिरिक्त बनारसी शहनाई, बनारसी तबला व जौनपुर इमरती भी यूपी के प्रमुख GI उत्पाद हैं।"},{"id":3,"unit":1,"q":"इसरो (ISRO) के वर्ष 2025 के प्रक्षेपण यानों एवं मिशनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. जुलाई 2025 में नासा-इसरो सिंथेटिक अपर्चर रडार (NISAR) उपग्रह का प्रक्षेपण GSLV-F16 द्वारा किया गया।\n2. CMS-03 तथा BlueBird Block-2 मिशनों का प्रक्षेपण PSLV के स्थान पर SSLV रॉकेटों द्वारा किया गया।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है (NISAR जुलाई 2025 में GSLV-F16 से प्रक्षेपित)। कथन 2 गलत है क्योंकि CMS-03 को LVM3-M5 तथा BlueBird Block-2 को LVM3-M6 द्वारा प्रक्षेपित किया गया था।"},{"id":4,"unit":1,"q":"वर्ष 2026 की प्रमुख अंतरराष्ट्रीय खेल उपलब्धियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 20वें एशियाई खेल (19 सितंबर – 4 अक्टूबर 2026) का आयोजन आइची-नागोया (जापान) में हुआ, जिसमें गुलवीर सिंह ने एथलेटिक्स तथा लवलीना बोरगोहेन ने मुक्केबाजी में स्वर्ण पदक जीता।\n2. अहमदाबाद में आयोजित विश्व योगासन चैंपियनशिप 2026 में भारत ने पदक तालिका में शीर्ष स्थान प्राप्त किया।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन सत्य हैं। 20वें एशियाई खेल (आइची-नागोया, जापान) में गुलवीर सिंह व लवलीना बोरगोहेन ने स्वर्ण पदक जीते और अहमदाबाद में विश्व योगासन 2026 में भारत शीर्ष पर रहा।"},{"id":5,"unit":1,"q":"उत्तर प्रदेश में वन्यजीव संरक्षण एवं नगरीय वित्त (2025–2026) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. उत्तर प्रदेश में कुल 5 बाघ अभयारण्य (Tiger Reserves) हैं, जिनमें रानीपुर बाघ अभयारण्य सोनभद्र जिले में स्थित है।\n2. उत्तर प्रदेश में प्रयागराज, वाराणसी और आगरा नगर निगमों द्वारा म्युनिसिपल बॉन्ड (Municipal Bonds) जारी किए गए हैं।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":1,"exp":"कथन 1 गलत है क्योंकि उत्तर प्रदेश में कुल 4 बाघ अभयारण्य (दुधवा, पीलीभीत, अमानगढ़ तथा चित्रकूट स्थित रानीपुर) हैं। कथन 2 सही है।"},{"id":6,"unit":1,"q":"भारत रत्न सम्मान के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. वर्ष 2024 में 5 विभूतियों—कर्पूरी ठाकुर, चौधरी चरण सिंह, पी. वी. नरसिम्हा राव, एम. एस. स्वामीनाथन तथा लालकृष्ण आडवाणी—को भारत रत्न दिया गया, जिससे कुल प्राप्तकर्ताओं की संख्या 53 हो गई।\n2. वर्ष 2025–2026 के लिए मरणोपरांत एक और भारत रत्न घोषित किए जाने के कारण अब तक कुल 54 विभूतियाँ यह सम्मान प्राप्त कर चुकी हैं।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि वर्ष 2025–2026 में कोई भारत रत्न पुरस्कार नहीं दिया गया और कुल संख्या 53 ही है।"},{"id":7,"unit":1,"q":"उत्तर प्रदेश की डिजिटल एवं आर्थिक पहलों (2025–2026) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 'प्रोजेक्ट गंगा' (Project GANGA) का उद्देश्य शहरी मेट्रो स्टेशनों पर निःशुल्क वाई-फाई उपलब्ध कराना है।\n2. पीएम सूक्ष्म खाद्य प्रसंस्करण उद्यम औपचारिकीकरण योजना (PMFME) के क्रियान्वयन में उत्तर प्रदेश देश में सबसे निचले स्थान पर रहा।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":3,"exp":"दोनों कथन गलत हैं। प्रोजेक्ट GANGA ग्रामीण क्षेत्रों में लगभग 20 लाख परिवारों को हाई-स्पीड इंटरनेट उपलब्ध कराने की पहल है, तथा PMFME योजना के तहत उत्तर प्रदेश देश का शीर्ष (Top) राज्य रहा है।"},{"id":8,"unit":1,"q":"निम्नलिखित अंतरराष्ट्रीय शिखर सम्मेलनों को उनके आयोजन के सही कालानुक्रम में व्यवस्थित कीजिए:\n1. 18वां ब्रिक्स शिखर सम्मेलन (नई दिल्ली)\n2. 17वां ब्रिक्स शिखर सम्मेलन (रियो डी जनेरियो)\n3. COP31 (अंताल्या, तुर्किये)\n4. जी-20 शिखर सम्मेलन (जोहान्सबर्ग, दक्षिण अफ्रीका)\nनीचे दिए गए कूट से सही उत्तर चुनिए:","opts":["2 - 1 - 4 - 3","4 - 2 - 1 - 3","2 - 4 - 3 - 1","2 - 4 - 1 - 3"],"ans":3,"exp":"सही कालानुक्रम: 17वां ब्रिक्स (रियो, जुलाई 2025) → जी-20 (जोहान्सबर्ग, नवंबर 2025) → 18वां ब्रिक्स (नई दिल्ली, 12–13 सितंबर 2026) → COP31 (अंताल्या, नवंबर 2026)।"},{"id":9,"unit":2,"q":"भारत में औपनिवेशिक शिक्षा आयोगों की संस्तुतियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. लॉर्ड रिपन द्वारा गठित हंटर आयोग (1882) का मुख्य कार्यक्षेत्र प्राथमिक एवं माध्यमिक शिक्षा की समीक्षा करना था, और इसने प्राथमिक शिक्षा का नियंत्रण स्थानीय/नगर बोर्डों को सौंपने की सिफारिश की।\n2. लॉर्ड कर्जन द्वारा नियुक्त रैले आयोग (1902) केवल विश्वविद्यालयी शिक्षा से संबंधित था, जिसकी सिफारिशों के आधार पर भारतीय विश्वविद्यालय अधिनियम 1904 पारित हुआ।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन सत्य हैं। हंटर आयोग (1882) ने प्राथमिक व माध्यमिक शिक्षा (साहित्यिक व व्यावसायिक विभाजन) पर बल दिया, जबकि रैले आयोग (1902) केवल विश्वविद्यालयों पर केंद्रित था।"},{"id":10,"unit":2,"q":"स्वतंत्रोत्तर भारत के प्रथम दो शिक्षा आयोगों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. राधाकृष्णन आयोग (1948–49) ने विश्वविद्यालय शिक्षा के मानकों की देखरेख व अनुदान वितरण के लिए विश्वविद्यालय अनुदान आयोग (UGC) की स्थापना की संस्तुति की।\n2. मुदालियर आयोग (1952–53) ने विश्वविद्यालयों में 4-वर्षीय स्नातक पाठ्यक्रम लागू करने की अनुशंसा की और माध्यमिक शिक्षा में बहुउद्देशीय विद्यालयों (Multipurpose Schools) का विरोध किया।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि मुदालियर आयोग (माध्यमिक शिक्षा आयोग, 1952–53) ने माध्यमिक स्तर पर 'बहुउद्देशीय विद्यालयों' (Multipurpose Schools) की स्थापना की पुरजोर सिफारिश की थी।"},{"id":11,"unit":2,"q":"राष्ट्रीय शिक्षा नीति (NEP) 2020 के अंतर्गत संस्थागत एवं नियामक ढांचे के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रस्तावित भारतीय उच्चतर शिक्षा आयोग (HECI) चिकित्सा एवं विधिक शिक्षा सहित देश की समस्त उच्च शिक्षा के एकमात्र नियामक के रूप में कार्य करेगा।\n2. राष्ट्रीय मूल्यांकन केंद्र 'परख' (PARAKH) की स्थापना सभी मान्यता प्राप्त स्कूली बोर्डों के लिए छात्र मूल्यांकन हेतु मानदंड एवं दिशानिर्देश निर्धारित करने के उद्देश्य से की गई है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":1,"exp":"कथन 1 गलत है क्योंकि HECI (चार ऊर्ध्वाधर निकायों—NHERC, NAC, HEGC, GEC के साथ) में चिकित्सा और विधिक (कानूनी) शिक्षा को बाहर रखा गया है। कथन 2 (PARAKH) सही है।"},{"id":12,"unit":2,"q":"निःशुल्क और अनिवार्य बाल शिक्षा का अधिकार (RTE) अधिनियम, 2009 के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. अधिनियम की धारा 12(1)(c) के अंतर्गत गैर-सहायता प्राप्त निजी विद्यालयों में प्रवेश स्तर की कक्षाओं में कम से कम 25% सीटें आर्थिक रूप से कमजोर एवं वंचित वर्ग के बच्चों के लिए आरक्षित हैं।\n2. इस अधिनियम की अनुसूची के अनुसार प्राथमिक स्तर (कक्षा 1–5) पर आदर्श छात्र-शिक्षक अनुपात (PTR) 30:1 तथा उच्च प्राथमिक स्तर (कक्षा 6–8) पर 35:1 निर्धारित है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन सत्य हैं। RTE अधिनियम 2009 (1 अप्रैल 2010 से प्रभावी) में 25% आरक्षण (धारा 12(1)(c)), 30:1/35:1 PTR तथा कैपिटेशन शुल्क व प्रवेश परीक्षा (स्क्रीनिंग) पर पूर्ण प्रतिबंध है।"},{"id":13,"unit":2,"q":"भारतीय राष्ट्रीय आंदोलन की निम्नलिखित घटनाओं को सही कालानुक्रम में व्यवस्थित कीजिए:\n1. कांग्रेस का सूरत विभाजन\n2. बंगाल विभाजन का प्रभावी होना\n3. जलियांवाला बाग हत्याकांड\n4. लखनऊ समझौता (कांग्रेस-मुस्लिम लीग)\nनीचे दिए गए कूट से सही उत्तर चुनिए:","opts":["1 - 2 - 4 - 3","2 - 1 - 4 - 3","2 - 4 - 1 - 3","1 - 4 - 2 - 3"],"ans":1,"exp":"सही कालानुक्रम: बंगाल विभाजन (16 अक्टूबर 1905) → सूरत विभाजन (1907) → लखनऊ समझौता (दिसंबर 1916) → जलियांवाला बाग हत्याकांड (13 अप्रैल 1919)।"},{"id":14,"unit":2,"q":"19वीं शताब्दी के सामाजिक-धार्मिक सुधार आंदोलनों एवं उनके संस्थापकों के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["ब्रह्म समाज (1828) — राजा राममोहन राय","सत्यशोधक समाज (1873) — ज्योतिबा फुले","आर्य समाज (1875) — स्वामी दयानंद सरस्वती","प्रार्थना समाज (1867) — ईश्वरचंद्र विद्यासागर"],"ans":3,"exp":"प्रार्थना समाज की स्थापना वर्ष 1867 में बंबई में डॉ. आत्माराम पांडुरंग द्वारा (केशव चंद्र सेन की प्रेरणा से) की गई थी, न कि ईश्वरचंद्र विद्यासागर द्वारा।"},{"id":15,"unit":2,"q":"भारतीय संविधान के अनुच्छेद 32 के अंतर्गत जारी की जाने वाली रिटों (Writs) के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["बंदी प्रत्यक्षीकरण (Habeas Corpus) — अवैध रूप से निरुद्ध व्यक्ति को न्यायालय के समक्ष प्रस्तुत करने का आदेश","परमादेश (Mandamus) — किसी लोक अधिकारी को उसके वैधानिक कर्तव्य के पालन का आदेश","अधिकार पृच्छा (Quo Warranto) — निचली अदालत के किसी लंबित मामले को उच्चतर न्यायालय में स्थानांतरित करने का आदेश","प्रतिषेध (Prohibition) — उच्च न्यायालय द्वारा अधीनस्थ न्यायालय को अपने अधिकार क्षेत्र से बाहर कार्य करने से रोकना"],"ans":2,"exp":"'अधिकार पृच्छा' (Quo Warranto) का अर्थ 'किस प्राधिकार से' है, जो किसी व्यक्ति द्वारा लोक पद धारण करने की वैधता की जांच हेतु जारी की जाती है। लंबित मामले के स्थानांतरण या आदेश निरस्त करने से संबंधित रिट 'उत्प्रेषण' (Certiorari) है।"},{"id":16,"unit":2,"q":"भारतीय संसद की स्थायी वित्तीय समितियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्राक्कलन समिति (Estimates Committee) में कुल 30 सदस्य होते हैं और सभी सदस्य केवल लोकसभा से चुने जाते हैं।\n2. लोक लेखा समिति (PAC) में कुल 22 सदस्य होते हैं, जिनमें से 11 लोकसभा से तथा 11 राज्यसभा से होते हैं।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि लोक लेखा समिति (PAC) के 22 सदस्यों में से 15 लोकसभा से तथा 7 राज्यसभा से होते हैं (11-11 नहीं)।"},{"id":17,"unit":2,"q":"भारतीय अर्थव्यवस्था में मुद्रास्फीति एवं मूल्य सूचकांकों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. भारत में थोक मूल्य सूचकांक (WPI) के अंतर्गत वस्तुओं के साथ-साथ शिक्षा एवं स्वास्थ्य जैसी सेवाओं की कीमतों को भी शामिल किया जाता है।\n2. भारतीय रिजर्व बैंक (RBI) वर्तमान में मौद्रिक नीति ढांचे के अंतर्गत मुद्रास्फीति लक्ष्यीकरण (4% ± 2%) के लिए उपभोक्ता मूल्य सूचकांक–संयुक्त (CPI-Combined) को आधार मानता है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":1,"exp":"कथन 1 गलत है क्योंकि थोक मूल्य सूचकांक (WPI) में केवल वस्तुओं (Goods) को शामिल किया जाता है, सेवाओं को नहीं। कथन 2 (CPI-Combined को RBI द्वारा लक्ष्य आधार मानना) सही है।"},{"id":18,"unit":2,"q":"भारत की प्रमुख मृदाओं (Soils) के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["काली (रेगुर) मृदा — कपास की खेती के लिए सर्वाधिक उपयुक्त, उच्च जल धारण क्षमता","खादर (नवीन जलोढ़) — बाढ़ के मैदानों में प्रतिवर्ष जमा होने वाली अत्यधिक उपजाऊ मिट्टी","लैटेराइट मृदा — उच्च तापमान एवं भारी वर्षा वाले क्षेत्रों में निक्षालन (Leaching) से निर्मित","बांगर (प्राचीन जलोढ़) — इसमें कैल्शियम कार्बोनेट की 'कंकड़' ग्रंथियाँ पूर्णतः अनुपस्थित होती हैं"],"ans":3,"exp":"बांगर (प्राचीन जलोढ़ मृदा) में कैल्शियम कार्बोनेट से बनी 'कंकड़' (Kankar) ग्रंथियाँ प्रचुर मात्रा में पाई जाती हैं, न कि अनुपस्थित होती हैं। शेष तीन युग्म सही हैं।"},{"id":19,"unit":2,"q":"जनगणना 2011 के अनुसार उत्तर प्रदेश के अनुसूचित जाति (SC), अनुसूचित जनजाति (ST) एवं शिशु लिंगानुपात के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. उत्तर प्रदेश में सर्वाधिक अनुसूचित जाति जनसंख्या प्रतिशत कौशांबी (34.72%) में तथा सर्वाधिक अनुसूचित जनजाति (ST) जनसंख्या एवं प्रतिशत सोनभद्र जिले में है।\n2. उत्तर प्रदेश का शिशु लिंगानुपात (0–6 वर्ष) 902 है, जिसमें सर्वाधिक शिशु लिंगानुपात बलरामपुर (950) तथा न्यूनतम बागपत (841) में दर्ज किया गया।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"जनगणना 2011 के अनुसार दोनों कथन पूर्णतः सत्य हैं। कुल SC जनसंख्या की दृष्टि से सीतापुर शीर्ष पर है, जबकि प्रतिशत में कौशांबी शीर्ष पर है; ST व शिशु लिंगानुपात के आंकड़े भी सटीक हैं।"},{"id":20,"unit":2,"q":"उत्तर प्रदेश के ऐतिहासिक एवं सांस्कृतिक स्थलों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. श्रावस्ती (सहेत-महेत) प्राचीन कोशल महाजनपद की राजधानी थी जहाँ महात्मा बुद्ध ने सर्वाधिक वर्षावास व्यतीत किए थे।\n2. कुशीनगर में स्थित धमेख स्तूप का निर्माण गुप्त काल में हुआ था और यह स्थान बुद्ध के प्रथम उपदेश (धर्मचक्रप्रवर्तन) से जुड़ा है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि धमेख स्तूप सारनाथ (वाराणसी) में स्थित है जो बुद्ध के प्रथम उपदेश से जुड़ा है, जबकि कुशीनगर महात्मा बुद्ध के महापरिनिर्वाण का स्थल है।"},{"id":21,"unit":3,"q":"विद्युत परिपथों एवं उपकरणों के भौतिक सिद्धांतों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. विद्युत ट्रांसफॉर्मर दिष्ट धारा (DC) और प्रत्यावर्ती धारा (AC) दोनों की वोल्टता को परिवर्तित कर सकता है।\n2. घरेलू परिपथ में प्रयुक्त फ्यूज तार ऐसे पदार्थ (सीसा-टिन मिश्रधातु) का बनाया जाता है जिसका गलनांक कम और प्रतिरोध उच्च होता है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":1,"exp":"कथन 1 गलत है क्योंकि ट्रांसफॉर्मर अन्योन्य प्रेरण (Mutual Induction) के सिद्धांत पर कार्य करता है, जिसके लिए परिवर्तनशील चुंबकीय फ्लक्स आवश्यक है; अतः यह केवल AC पर कार्य करता है, DC पर नहीं। कथन 2 सही है।"},{"id":22,"unit":3,"q":"रेडियोसक्रिय समस्थानिकों (Isotopes) एवं उनके अनुप्रयोगों के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["कोबाल्ट-60 (Co-60) — कैंसर (ट्यूमर) के विकिरण उपचार में","आयोडीन-131 (I-131) — थायरॉइड ग्रंथि के विकारों के निदान एवं उपचार में","कार्बन-14 (C-14) — जीवाश्मों एवं पुरातात्विक अवशेषों की आयु निर्धारण में","यूरेनियम-238 (U-238) — सामान्य मानव रक्त शर्करा के दैनिक मापन में"],"ans":3,"exp":"यूरेनियम-238 का उपयोग चट्टानों/पृथ्वी की आयु निर्धारण (यूरेनियम-लेड डेटिंग) में होता है, न कि मानव रक्त शर्करा मापन में। शेष तीन युग्म सही सुमेलित हैं।"},{"id":23,"unit":3,"q":"कोशिकीय ऊर्जा प्रक्रियाओं (प्रकाश संश्लेषण एवं श्वसन) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रकाश संश्लेषण की प्रकाशिक अभिक्रिया (Light Reaction) हरितलवक के ग्राना (Grana) में होती है तथा क्लोरोफिल के केंद्र में मैग्नीशियम (Mg) परमाणु उपस्थित होता है।\n2. ग्लाइकोलिसिस (Glycolysis) की प्रक्रिया कोशिका के माइटोकॉन्ड्रिया के भीतर संपन्न होती है और इसके लिए ऑक्सीजन की उपस्थिति अनिवार्य है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि ग्लाइकोलिसिस कोशिकाद्रव्य (Cytoplasm) में संपन्न होती है और यह अवायवीय (ऑक्सीजन-रहित) प्रक्रिया है; क्रेब्स चक्र माइटोकॉन्ड्रिया में होता है।"},{"id":24,"unit":3,"q":"वायुमंडलीय प्रदूषण (अम्ल वर्षा एवं प्रकाश-रासायनिक धूमकोहरा) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. अम्ल वर्षा तब होती है जब वर्षा के जल का pH मान 5.6 से कम हो जाता है, जिसका मुख्य कारण वायुमंडल में SO2 और NOx का सल्फ्यूरिक एवं नाइट्रिक अम्ल में बदलना है।\n2. प्रकाश-रासायनिक धूमकोहरे (Photochemical Smog) के प्रमुख घटकों में सूर्य के प्रकाश की उपस्थिति में निर्मित ओजोन (O3) तथा पेरॉक्सीएसिटिल नाइट्रेट (PAN) शामिल हैं।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन सत्य हैं। सामान्य वर्षा का pH लगभग 5.6 (CO2 घुलने से) होता है, इससे कम होने पर अम्ल वर्षा कहलाती है; वहीं O3 और PAN प्रकाश-रासायनिक धूमकोहरे (लॉस एंजेलिस स्मॉग) के मुख्य द्वितीयक प्रदूषक हैं।"},{"id":25,"unit":3,"q":"मानव पाचन तंत्र एवं पाचक रसों/एंजाइमों के संदर्भ में निम्नलिखित में से कौन-सा युग्म सुमेलित नहीं है?","opts":["टायलिन (लार एमाइलेज) — मुखगुहा में स्टार्च का माल्टोज में आंशिक पाचन","पित्त रस (Bile Juice) — इसमें लाइपेज नामक पाचक एंजाइम प्रचुर मात्रा में होता है जो प्रोटीन का पाचन करता है","ट्रिप्सिन — अग्न्याशयिक रस का एंजाइम जो छोटी आंत में प्रोटीन का पाचन करता है","रेनिन (Rennin) — शिशुओं के आमाशय में दुग्ध प्रोटीन (केसीन) के स्कंदन में सहायक"],"ans":1,"exp":"पित्त रस (यकृत द्वारा स्रावित) में कोई पाचक एंजाइम नहीं होता; यह पित्त लवणों के माध्यम से वसा का पायसीकरण (Emulsification) करता है और माध्यम को क्षारीय बनाता है।"},{"id":26,"unit":3,"q":"मानव शरीर में खनिज तत्वों की भूमिका एवं अल्पता/अधिकता विकारों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. विटामिन B12 (सायनोकोबालामिन) की आणविक संरचना में मुख्यतः लोहा (Fe) धातु पाई जाती है।\n2. पेयजल में क्लोराइड की अत्यधिक मात्रा से 'ब्लू बेबी सिंड्रोम' (मेथेमोग्लोबिनेमिया) रोग होता है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":3,"exp":"दोनों कथन गलत हैं। विटामिन B12 में 'कोबाल्ट' (Co) धातु पाई जाती है (हीमोग्लोबिन में लोहा होता है), तथा ब्लू बेबी सिंड्रोम पेयजल में 'नाइट्रेट' (NO3-) की अधिकता से होता है, न कि क्लोराइड से।"},{"id":27,"unit":3,"q":"कंप्यूटर नेटवर्किंग हार्डवेयर एवं एड्रेसिंग के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. MAC एड्रेस 48-बिट का भौतिक पता (Physical Address) होता है जो नेटवर्क इंटरफ़ेस कार्ड (NIC) में स्थायी रूप से अंकित होता है और OSI के डेटा लिंक लेयर (Layer 2) पर कार्य करता है।\n2. नेटवर्क स्विच (Switch) प्रत्येक पोर्ट से जुड़े उपकरणों के MAC एड्रेस सीखने के बजाय सभी प्राप्त फ्रेम्स को सदैव हर पोर्ट पर ब्रॉडकास्ट करता है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":0,"exp":"कथन 1 सही है। कथन 2 गलत है क्योंकि सभी पोर्ट्स पर डेटा ब्रॉडकास्ट करने का कार्य 'हब' (Hub, Layer 1) करता है, जबकि 'स्विच' (Layer 2) MAC एड्रेस तालिका बनाकर केवल लक्षित पोर्ट पर फ्रेम भेजता है।"},{"id":28,"unit":3,"q":"साइबर सुरक्षा में डिजिटल हस्ताक्षर (Digital Signature) एवं हैशिंग के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. डिजिटल हस्ताक्षर में प्रेषक अपने 'निजी कुंजी' (Private Key) से संदेश के हैश को एन्क्रिप्ट (हस्ताक्षरित) करता है, जिसे प्राप्तकर्ता प्रेषक की 'सार्वजनिक कुंजी' (Public Key) से सत्यापित करता है।\n2. SHA-256 एक क्रिप्टोग्राफिक हैश फ़ंक्शन है जो किसी भी लंबाई के इनपुट से निश्चित 256-बिट का डाइजेस्ट उत्पन्न करता है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":2,"exp":"दोनों कथन पूर्णतः सत्य हैं। डिजिटल हस्ताक्षर प्रमाणीकरण, अखंडता (Integrity) और गैर-अस्वीकरण (Non-repudiation) सुनिश्चित करता है।"},{"id":29,"unit":3,"q":"भारत में डिजिटल शिक्षा एवं ई-कंटेंट पहल के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 'स्वयं प्रभा' (SWAYAM PRABHA) केवल प्रिंट आधारित डाक पत्राचार पाठ्यक्रम प्रणाली है जिसमें उपग्रह प्रसारण का उपयोग नहीं होता।\n2. 'ई-पीजी पाठशाला' (e-PG Pathshala) स्नातकोत्तर विषयों के लिए उच्च गुणवत्ता वाली, पाठ्यक्रम-आधारित, इंटरैक्टिव ई-सामग्री प्रदान करने की MHRD/शिक्षा मंत्रालय व UGC की पहल है।\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?","opts":["केवल 1","केवल 2","1 और 2 दोनों","न तो 1, न ही 2"],"ans":1,"exp":"कथन 1 गलत है क्योंकि स्वयं प्रभा GSAT-15 उपग्रह का उपयोग करके 24x7 आधार पर उच्च गुणवत्ता वाले शैक्षिक कार्यक्रम प्रसारित करने वाले DTH चैनलों का समूह है। कथन 2 सही है।"},{"id":30,"unit":3,"q":"शैक्षिक प्रौद्योगिकी में ब्लूम की संशोधित वर्गीकी (Revised Bloom's Taxonomy, 2001) एवं TPACK ढांचे के संदर्भ में निम्नलिखित में से कौन-सा कथन सही नहीं है?","opts":["एंडरसन एवं क्राथवोहल (2001) द्वारा संशोधित ब्लूम की संज्ञानात्मक वर्गीकी में संज्ञा पदों के स्थान पर क्रिया पदों (Verbs) का प्रयोग किया गया","संशोधित वर्गीकी में 'सृजन करना' (Create) को सर्वोच्च संज्ञानात्मक स्तर माना गया है","TPACK ढांचा विषय-वस्तु ज्ञान (CK), शिक्षणशास्त्रीय ज्ञान (PK) और तकनीकी ज्ञान (TK) के समन्वय पर आधारित है","संशोधित वर्गीकी में 'मूल्यांकन करना' (Evaluate) सबसे निचला संज्ञानात्मक स्तर है"],"ans":3,"exp":"संशोधित ब्लूम वर्गीकी के 6 स्तर निम्न से उच्च क्रम में हैं: Remember (स्मरण), Understand (समझ), Apply (अनुप्रयोग), Analyze (विश्लेषण), Evaluate (मूल्यांकन) तथा Create (सृजन)। अतः 'मूल्यांकन' सबसे निचला स्तर नहीं बल्कि दूसरा सर्वोच्च स्तर है।"}];
+var state={candidateName:"अभ्यर्थी",currentIdx:0,answers:[],visited:[],marked:[],secondsLeft:TOTAL_SECONDS,timerId:null,submitted:false,timeUp:false,filter:"all"};
+var el=function(id){return document.getElementById(id)};
+var screenIntro=el("screenIntro"),screenExam=el("screenExam"),screenResult=el("screenResult"),hdrCandidate=el("hdrCandidate"),hdrTimer=el("hdrTimer"),hdrSubmitBtn=el("hdrSubmitBtn"),candidateNameInput=el("candidateNameInput"),agreeCheckbox=el("agreeCheckbox"),startExamBtn=el("startExamBtn"),unitTabs=el("unitTabs"),qNumberBadge=el("qNumberBadge"),qUnitTag=el("qUnitTag"),qText=el("qText"),optionsContainer=el("optionsContainer"),prevBtn=el("prevBtn"),clearBtn=el("clearBtn"),markNextBtn=el("markNextBtn"),saveNextBtn=el("saveNextBtn"),cntAnswered=el("cntAnswered"),cntNotAnswered=el("cntNotAnswered"),cntMarked=el("cntMarked"),cntNotVisited=el("cntNotVisited"),paletteGrid=el("paletteGrid"),paletteSubmitBtn=el("paletteSubmitBtn"),submitModal=el("submitModal"),modAnswered=el("modAnswered"),modUnattempted=el("modUnattempted"),modMarked=el("modMarked"),modTimeLeft=el("modTimeLeft"),cancelSubmitBtn=el("cancelSubmitBtn"),confirmSubmitBtn=el("confirmSubmitBtn"),timeUpBanner=el("timeUpBanner"),resCandidateLine=el("resCandidateLine"),resScoreBig=el("resScoreBig"),resPercentSub=el("resPercentSub"),resRemarkPill=el("resRemarkPill"),mCorrect=el("mCorrect"),mWrong=el("mWrong"),mSkipped=el("mSkipped"),mAttempted=el("mAttempted"),mAccuracy=el("mAccuracy"),mTimeTaken=el("mTimeTaken"),unitResultBody=el("unitResultBody"),filterPills=el("filterPills"),solutionsContainer=el("solutionsContainer"),printResultBtn=el("printResultBtn"),retakeBtn=el("retakeBtn");
+function pad2(n){return n<10?"0"+n:String(n)}
+function formatTime(s){var x=Math.max(0,s);return pad2(Math.floor(x/60))+":"+pad2(x%60)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function resetState(){var n=QUESTIONS.length;state.currentIdx=0;state.answers=new Array(n);state.visited=new Array(n);state.marked=new Array(n);for(var i=0;i<n;i++){state.answers[i]=null;state.visited[i]=false;state.marked[i]=false}state.secondsLeft=TOTAL_SECONDS;state.submitted=false;state.timeUp=false;state.filter="all";if(state.timerId!==null){clearInterval(state.timerId);state.timerId=null}}
+function stCls(i){if(!state.visited[i])return"st-not-visited";var a=state.answers[i]!==null,m=state.marked[i];if(a&&m)return"st-answered-marked";if(m)return"st-marked";if(a)return"st-answered";return"st-not-answered"}
+function renderPalette(){var a=0,na=0,m=0,nv=0,html="";for(var i=0;i<QUESTIONS.length;i++){var hasA=state.answers[i]!==null,isM=state.marked[i],isV=state.visited[i];if(!isV)nv++;else if(hasA&&!isM)a++;else if(isM)m++;else na++;html+='<button type="button" class="q-badge p-btn '+stCls(i)+(i===state.currentIdx?" current-q":"")+'" data-qidx="'+i+'">'+(i+1)+"</button>"}cntAnswered.textContent=a;cntNotAnswered.textContent=na;cntMarked.textContent=m;cntNotVisited.textContent=nv;paletteGrid.innerHTML=html}
+function renderQuestion(){var idx=state.currentIdx;state.visited[idx]=true;var item=QUESTIONS[idx];qNumberBadge.textContent="प्रश्न "+(idx+1)+" / "+QUESTIONS.length;qUnitTag.textContent=UNIT_NAMES[item.unit];qText.textContent=(idx+1)+". "+item.q;var btns=unitTabs.querySelectorAll(".unit-tab");for(var t=0;t<btns.length;t++){btns[t].classList.toggle("active",Number(btns[t].getAttribute("data-unit"))===item.unit)}var sel=state.answers[idx],oh="";for(var i=0;i<item.opts.length;i++){var isS=sel===i;oh+='<label class="option-card'+(isS?" selected":"")+'"><input type="radio" name="cbtOption" value="'+i+'"'+(isS?" checked":"")+'><span class="option-label-key">('+OPT_KEYS[i]+")</span><span>"+esc(item.opts[i])+"</span></label>"}optionsContainer.innerHTML=oh;prevBtn.disabled=idx===0;saveNextBtn.textContent=idx===QUESTIONS.length-1?"सहेजें (Save Last)":"सहेजें व अगला (Save & Next) ▶";renderPalette()}
+function updateTimer(){hdrTimer.textContent="⏱ "+formatTime(state.secondsLeft);hdrTimer.classList.remove("warning","danger");if(state.secondsLeft<=120)hdrTimer.classList.add("danger");else if(state.secondsLeft<=300)hdrTimer.classList.add("warning")}
+function startTimer(){updateTimer();state.timerId=setInterval(function(){state.secondsLeft--;if(state.secondsLeft<=0){state.secondsLeft=0;updateTimer();clearInterval(state.timerId);state.timerId=null;state.timeUp=true;finalizeExam();return}updateTimer()},1000)}
+function openSubmitModal(){var a=0,m=0;for(var i=0;i<QUESTIONS.length;i++){if(state.answers[i]!==null)a++;if(state.marked[i])m++}modAnswered.textContent=a;modUnattempted.textContent=QUESTIONS.length-a;modMarked.textContent=m;modTimeLeft.textContent=formatTime(state.secondsLeft);submitModal.classList.remove("hidden")}
+function closeSubmitModal(){submitModal.classList.add("hidden")}
+function finalizeExam(){if(state.submitted)return;state.submitted=true;closeSubmitModal();if(state.timerId!==null){clearInterval(state.timerId);state.timerId=null}screenExam.classList.add("hidden");hdrTimer.classList.add("hidden");hdrSubmitBtn.classList.add("hidden");screenResult.classList.remove("hidden");timeUpBanner.classList.toggle("hidden",!state.timeUp);renderResults();window.scrollTo({top:0,behavior:"smooth"})}
+function renderResults(){var c=0,w=0,sk=0,us={1:{name:"इकाई 1: समसामयिक घटनाएँ",total:0,correct:0,wrong:0,skipped:0},2:{name:"इकाई 2: इतिहास, संविधान, अर्थव्यवस्था व भूगोल",total:0,correct:0,wrong:0,skipped:0},3:{name:"इकाई 3: विज्ञान, स्वास्थ्य, ICT व शिक्षा तकनीक",total:0,correct:0,wrong:0,skipped:0}};for(var i=0;i<QUESTIONS.length;i++){var it=QUESTIONS[i],ua=state.answers[i],st=us[it.unit];st.total++;if(ua===null){sk++;st.skipped++}else if(ua===it.ans){c++;st.correct++}else{w++;st.wrong++}}var sc=c*3-w,mx=QUESTIONS.length*3,pct=((sc/mx)*100).toFixed(1),att=c+w,acc=att>0?((c/att)*100).toFixed(1):"0.0",tu=formatTime(TOTAL_SECONDS-state.secondsLeft);resCandidateLine.textContent="अभ्यर्थी: "+state.candidateName+" | Hard Level — Set 3";resScoreBig.textContent=sc+" / "+mx;resPercentSub.textContent="प्रतिशत: "+pct+"% | समय लिया: "+tu;resRemarkPill.textContent=sc>=70?"🌟 उत्कृष्ट प्रदर्शन (Top Scorer ज़ोन)":(sc>=55?"👍 अच्छी तैयारी (थोड़ा और अभ्यास करें)":"📘 और रिवीजन की आवश्यकता है");mCorrect.textContent=c;mWrong.textContent=w;mSkipped.textContent=sk;mAttempted.textContent=att+" / "+QUESTIONS.length;mAccuracy.textContent=acc+"%";mTimeTaken.textContent=tu;var th="";for(var u=1;u<=3;u++){var s=us[u],usc=s.correct*3-s.wrong;th+="<tr><td>"+s.name+"</td><td>"+s.total+'</td><td style="color:var(--green);font-weight:700;">'+s.correct+'</td><td style="color:var(--red);font-weight:700;">'+s.wrong+"</td><td>"+s.skipped+"</td><td><strong>"+usc+" / "+(s.total*3)+"</strong></td></tr>"}unitResultBody.innerHTML=th;var ps=filterPills.querySelectorAll(".filter-pill");for(var p=0;p<ps.length;p++){var f=ps[p].getAttribute("data-filter");if(f==="all")ps[p].textContent="सभी ("+QUESTIONS.length+")";if(f==="correct")ps[p].textContent="सही ("+c+")";if(f==="wrong")ps[p].textContent="गलत ("+w+")";if(f==="skip")ps[p].textContent="छोड़े गए ("+sk+")"}renderSolutions()}
+function renderSolutions(){var html="",shown=0;for(var i=0;i<QUESTIONS.length;i++){var it=QUESTIONS[i],ua=state.answers[i],st=ua===null?"skip":(ua===it.ans?"correct":"wrong");if(state.filter!=="all"&&state.filter!==st)continue;shown++;var cc=st==="correct"?"chip-correct":(st==="wrong"?"chip-wrong":"chip-skip"),ct=st==="correct"?"सही उत्तर (+3)":(st==="wrong"?"गलत उत्तर (−1)":"छोड़ा गया (0)");html+='<div class="review-card"><div class="review-head"><span class="q-unit-tag">'+UNIT_NAMES[it.unit]+'</span><span class="status-chip '+cc+'">'+ct+'</span></div><div class="rev-q-text">'+(i+1)+". "+esc(it.q)+'</div><div class="rev-options">';for(var k=0;k<it.opts.length;k++){var oc="rev-opt",tg="";if(k===it.ans){oc+=" is-correct";tg=" ✓ [सही]"}else if(ua===k&&ua!==it.ans){oc+=" is-wrong";tg=" ✗ [आपका]"}html+='<div class="'+oc+'"><strong>('+OPT_KEYS[k]+")</strong> "+esc(it.opts[k])+tg+"</div>"}html+='</div><div class="exp-box"><strong>व्याख्या:</strong> '+esc(it.exp)+"</div></div>"}solutionsContainer.innerHTML=shown?html:'<p style="text-align:center;color:var(--muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>'}
+agreeCheckbox.addEventListener("change",function(){startExamBtn.disabled=!agreeCheckbox.checked});
+startExamBtn.addEventListener("click",function(){resetState();var rn=candidateNameInput.value.trim();state.candidateName=rn?rn:"अभ्यर्थी";hdrCandidate.textContent="अभ्यर्थी: "+state.candidateName;hdrCandidate.classList.remove("hidden");hdrTimer.classList.remove("hidden");hdrSubmitBtn.classList.remove("hidden");screenIntro.classList.add("hidden");screenResult.classList.add("hidden");screenExam.classList.remove("hidden");renderQuestion();startTimer();window.scrollTo({top:0,behavior:"smooth"})});
+optionsContainer.addEventListener("change",function(e){if(e.target&&e.target.name==="cbtOption"){state.answers[state.currentIdx]=Number(e.target.value);var cs=optionsContainer.querySelectorAll(".option-card");for(var i=0;i<cs.length;i++)cs[i].classList.toggle("selected",i===state.answers[state.currentIdx]);renderPalette()}});
+prevBtn.addEventListener("click",function(){if(state.currentIdx>0){state.currentIdx--;renderQuestion()}});
+clearBtn.addEventListener("click",function(){state.answers[state.currentIdx]=null;state.marked[state.currentIdx]=false;renderQuestion()});
+markNextBtn.addEventListener("click",function(){state.marked[state.currentIdx]=true;if(state.currentIdx<QUESTIONS.length-1)state.currentIdx++;renderQuestion()});
+saveNextBtn.addEventListener("click",function(){if(state.answers[state.currentIdx]!==null)state.marked[state.currentIdx]=false;if(state.currentIdx<QUESTIONS.length-1)state.currentIdx++;renderQuestion()});
+paletteGrid.addEventListener("click",function(e){var b=e.target.closest("[data-qidx]");if(b){state.currentIdx=Number(b.getAttribute("data-qidx"));renderQuestion()}});
+unitTabs.addEventListener("click",function(e){var t=e.target.closest("[data-unit]");if(!t)return;var u=Number(t.getAttribute("data-unit"));for(var i=0;i<QUESTIONS.length;i++){if(QUESTIONS[i].unit===u){state.currentIdx=i;renderQuestion();break}}});
+hdrSubmitBtn.addEventListener("click",openSubmitModal);
+paletteSubmitBtn.addEventListener("click",openSubmitModal);
+cancelSubmitBtn.addEventListener("click",closeSubmitModal);
+confirmSubmitBtn.addEventListener("click",finalizeExam);
+filterPills.addEventListener("click",function(e){var p=e.target.closest("[data-filter]");if(!p)return;state.filter=p.getAttribute("data-filter");var a=filterPills.querySelectorAll(".filter-pill");for(var i=0;i<a.length;i++)a[i].classList.toggle("active",a[i]===p);renderSolutions()});
+printResultBtn.addEventListener("click",function(){window.print()});
+retakeBtn.addEventListener("click",function(){resetState();screenResult.classList.add("hidden");hdrCandidate.classList.add("hidden");hdrTimer.classList.add("hidden");hdrSubmitBtn.classList.add("hidden");screenIntro.classList.remove("hidden");agreeCheckbox.checked=false;startExamBtn.disabled=true;window.scrollTo({top:0,behavior:"smooth"})});
+})();</script>
+</body>
+</html>

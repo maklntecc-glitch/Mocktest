@@ -10,10 +10,10 @@ const DATA_DIR = path.join(ROOT, "data");
 const EMBED_DIR = path.join(ROOT, "google_sites_embeds");
 
 const LEVELS = [
-  { key: "easy", label: "Easy Level", badgeColor: "#15803d", badgeBg: "#dcfce7" },
-  { key: "medium", label: "Medium Level", badgeColor: "#1d4ed8", badgeBg: "#dbeafe" },
-  { key: "hard", label: "Hard Level", badgeColor: "#c2410c", badgeBg: "#ffedd5" },
-  { key: "very_hard", label: "Very Hard Level", badgeColor: "#b91c1c", badgeBg: "#fee2e2" }
+  { key: "easy", label: "Easy Level", setCount: 15, badgeColor: "#15803d", badgeBg: "#dcfce7" },
+  { key: "medium", label: "Medium Level", setCount: 5, badgeColor: "#1d4ed8", badgeBg: "#dbeafe" },
+  { key: "hard", label: "Hard Level", setCount: 5, badgeColor: "#c2410c", badgeBg: "#ffedd5" },
+  { key: "very_hard", label: "Very Hard Level", setCount: 5, badgeColor: "#b91c1c", badgeBg: "#fee2e2" }
 ];
 
 function normalizeQuestion(text) {
@@ -360,7 +360,7 @@ function main() {
   for (const lvl of LEVELS) {
     const levelSets = [];
 
-    for (let s = 1; s <= 5; s++) {
+    for (let s = 1; s <= lvl.setCount; s++) {
       const jsonFile = `${lvl.key}_set${s}.json`;
       const jsonPath = path.join(DATA_DIR, jsonFile);
       if (!fs.existsSync(jsonPath)) {
@@ -444,7 +444,7 @@ function main() {
     process.exit(2);
   }
 
-  if (totalSets !== 20 || totalQuestions !== 600 || invalidItems !== 0) {
+  if (totalSets !== 30 || totalQuestions !== 900 || invalidItems !== 0) {
     process.exit(1);
   }
 }

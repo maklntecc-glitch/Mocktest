@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UP TGT 2026 — Easy Level — Set 6</title>
+<style>:root{--primary:#1a4b8c;--primary-dark:#103260;--primary-light:#e8f0fe;--accent:#0f766e;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--green:#16a34a;--green-bg:#dcfce7;--red:#dc2626;--red-bg:#fee2e2;--purple:#7c3aed;--amber-bg:#fef3c7;--gray-bg:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Devanagari','Nirmala UI','Segoe UI',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.app-shell{max-width:1180px;margin:0 auto;padding:12px}
+.hidden{display:none!important}
+.exam-header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(15,23,42,.12);margin-bottom:12px}
+.exam-title-wrap h1{margin:0;font-size:1.12rem;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.exam-title-wrap p{margin:3px 0 0;font-size:.84rem;color:#dbeafe}
+.lvl-badge{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px;display:inline-block}
+.header-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.candidate-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:600}
+.timer-box{background:#fff;color:var(--primary-dark);padding:6px 14px;border-radius:8px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.timer-box.warning{background:var(--amber-bg);color:#92400e;border:1px solid #f59e0b}
+.timer-box.danger{background:var(--red-bg);color:#991b1b;border:1px solid var(--red);animation:pulseTimer 1s infinite}
+@keyframes pulseTimer{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.btn{border:none;border-radius:7px;padding:9px 14px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .15s,transform .1s,opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover:not(:disabled){background:#15803d}
+.btn-purple{background:var(--purple);color:#fff}.btn-purple:hover:not(:disabled){background:#6d28d9}
+.btn-danger{background:var(--red);color:#fff}.btn-danger:hover:not(:disabled){background:#b91c1c}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}.btn-outline:hover:not(:disabled){background:#f8fafc;border-color:#94a3b8}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.intro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 18px}
+.stat-tile{background:var(--primary-light);border:1px solid #bfdbfe;border-radius:8px;padding:11px;text-align:center}
+.stat-tile .stat-val{font-size:1.2rem;font-weight:800;color:var(--primary-dark)}
+.stat-tile .stat-lbl{font-size:.79rem;color:var(--muted);margin-top:2px}
+.two-col-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.section-heading{font-size:1rem;font-weight:700;color:var(--primary-dark);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--primary-light)}
+.inst-list{margin:0;padding-left:18px;font-size:.89rem;color:#1e293b}
+.inst-list li{margin-bottom:7px}
+.legend-list{display:flex;flex-direction:column;gap:9px;font-size:.85rem}
+.legend-item{display:flex;align-items:center;gap:10px}
+.q-badge{width:32px;height:30px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;position:relative;border:1px solid transparent}
+.st-not-visited{background:var(--gray-bg);color:#334155;border-color:#cbd5e1}
+.st-not-answered{background:var(--red);color:#fff;border-radius:5px 5px 12px 12px}
+.st-answered{background:var(--green);color:#fff;border-radius:12px 12px 5px 5px}
+.st-marked{background:var(--purple);color:#fff;border-radius:50%}
+.st-answered-marked{background:var(--purple);color:#fff;border-radius:50%}
+.st-answered-marked::after{content:"✓";position:absolute;bottom:-3px;right:-3px;width:14px;height:14px;background:var(--green);color:#fff;border:1.5px solid #fff;border-radius:50%;font-size:9px;line-height:11px;text-align:center;font-weight:800}
+.start-box{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.name-input-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name-input-group label{font-size:.89rem;font-weight:600}
+.name-input-group input{padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-family:inherit;min-width:210px}
+.agree-label{display:flex;align-items:flex-start;gap:8px;font-size:.89rem;font-weight:600;cursor:pointer;margin:8px 0}
+.agree-label input{margin-top:4px;width:17px;height:17px;cursor:pointer}
+.unit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.unit-tab{background:#fff;border:1px solid var(--border);color:var(--muted);padding:7px 13px;border-radius:7px;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit}
+.unit-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cbt-workspace{display:grid;grid-template-columns:1fr 310px;gap:14px;align-items:start}
+.question-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.q-topbar{background:#f8fafc;border-bottom:1px solid var(--border);padding:11px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.q-number-badge{font-weight:700;font-size:.97rem;color:var(--primary-dark)}
+.q-unit-tag{background:var(--primary-light);color:var(--primary-dark);padding:3px 9px;border-radius:999px;font-size:.77rem;font-weight:600}
+.q-marks-tag{font-size:.79rem;font-weight:700;color:var(--accent);background:#ccfbf1;padding:3px 9px;border-radius:999px}
+.q-body{padding:18px 18px 10px}
+.q-text{font-size:1.02rem;font-weight:600;color:var(--text);margin:0 0 16px;white-space:pre-line}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-card{border:1.5px solid var(--border);border-radius:8px;padding:11px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .15s,background-color .15s;background:#fff}
+.option-card:hover{border-color:var(--primary);background:#f8fafc}
+.option-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.option-card input[type=radio]{margin-top:4px;width:17px;height:17px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.option-label-key{font-weight:700;color:var(--primary-dark);min-width:26px}
+.q-actions{background:#f8fafc;border-top:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.q-actions-left,.q-actions-right{display:flex;flex-wrap:wrap;gap:8px}
+.palette-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(15,23,42,.05)}
+.palette-title{font-size:.94rem;font-weight:700;color:var(--primary-dark);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.palette-counts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;font-size:.77rem}
+.p-count-box{display:flex;align-items:center;gap:6px;background:#f8fafc;padding:5px 7px;border-radius:6px;border:1px solid #e2e8f0}
+.p-count-num{width:22px;height:22px;font-size:.74rem}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.p-btn{height:36px;width:100%;cursor:pointer;font-family:inherit;transition:transform .1s}
+.p-btn:hover{transform:translateY(-1px)}
+.p-btn.current-q{outline:2.5px solid #0f172a;outline-offset:2px}
+.result-hero{display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px;margin-bottom:16px}
+.score-box{background:linear-gradient(145deg,var(--primary-dark),var(--primary));color:#fff;border-radius:10px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.score-big{font-size:2.4rem;font-weight:800;line-height:1.1}
+.score-sub{font-size:.9rem;color:#dbeafe;margin-top:4px}
+.remark-pill{display:inline-block;margin:12px auto 0;padding:5px 12px;border-radius:999px;font-size:.84rem;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric-card{border:1px solid var(--border);border-radius:8px;padding:11px;background:#fff;text-align:center}
+.metric-val{font-size:1.3rem;font-weight:800}
+.metric-lbl{font-size:.79rem;color:var(--muted)}
+.unit-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:8px}
+.unit-table th,.unit-table td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+.unit-table th{background:#f8fafc;color:var(--primary-dark);font-weight:700}
+.unit-table td:first-child,.unit-table th:first-child{text-align:left}
+.review-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+.filter-pill{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit}
+.filter-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.review-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:12px}
+.review-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rev-q-text{font-weight:700;margin-bottom:8px;white-space:pre-line}
+.status-chip{padding:3px 10px;border-radius:999px;font-size:.77rem;font-weight:700}
+.chip-correct{background:var(--green-bg);color:#166534}
+.chip-wrong{background:var(--red-bg);color:#991b1b}
+.chip-skip{background:var(--gray-bg);color:#334155}
+.rev-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rev-opt{border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:.87rem;background:#fff}
+.rev-opt.is-correct{background:var(--green-bg);border-color:var(--green);color:#14532d;font-weight:600}
+.rev-opt.is-wrong{background:var(--red-bg);border-color:var(--red);color:#7f1d1d;font-weight:600}
+.exp-box{background:#f8fafc;border-left:4px solid var(--primary);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.87rem;color:#1e293b;white-space:pre-line}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-box{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(15,23,42,.25)}
+.modal-box h3{margin:0 0 10px;font-size:1.08rem;color:var(--primary-dark)}
+.modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px;font-size:.87rem}
+.modal-stat-row{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.intro-grid{grid-template-columns:repeat(2,1fr)}.two-col-intro,.cbt-workspace,.result-hero,.rev-options{grid-template-columns:1fr}}
+@media(max-width:520px){.metrics-grid{grid-template-columns:repeat(2,1fr)}.q-actions{flex-direction:column;align-items:stretch}.q-actions-left,.q-actions-right{width:100%}.q-actions .btn{flex:1}}
+@media print{body{background:#fff}.no-print{display:none!important}.card,.review-card{box-shadow:none;break-inside:avoid}}</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="exam-header">
+<div class="exam-title-wrap">
+<h1>UP TGT 2026 (Advt. 07/2026) — Easy Level — Set 6 <span class="lvl-badge" style="background:#dcfce7;color:#15803d">Easy Level</span></h1>
+<p>उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) GS &amp; GK ऑनलाइन CBT अभ्यास परीक्षा</p>
+</div>
+<div class="header-meta">
+<span id="hdrCandidate" class="candidate-pill hidden">अभ्यर्थी: अतिथि</span>
+<span id="hdrTimer" class="timer-box hidden">⏱ 30:00</span>
+<button id="hdrSubmitBtn" type="button" class="btn btn-danger hidden no-print">Submit Test</button>
+</div>
+</header>
+<section id="screenIntro" class="card">
+<div class="intro-grid">
+<div class="stat-tile"><div class="stat-val">30 प्रश्न</div><div class="stat-lbl">कुल बहुविकल्पीय प्रश्न</div></div>
+<div class="stat-tile"><div class="stat-val">90 अंक</div><div class="stat-lbl">अधिकतम अंक</div></div>
+<div class="stat-tile"><div class="stat-val">30 मिनट</div><div class="stat-lbl">सुझाया गया समय</div></div>
+<div class="stat-tile"><div class="stat-val">+3 / −1</div><div class="stat-lbl">1/3 Negative Marking</div></div>
+</div>
+<div class="two-col-intro">
+<div>
+<h2 class="section-heading">परीक्षा के महत्वपूर्ण निर्देश (Instructions)</h2>
+<ul class="inst-list">
+<li><strong>सिलेबस विभाजन:</strong> इकाई 1: समसामयिक घटनाएँ (1–8), इकाई 2: इतिहास/संविधान/अर्थव्यवस्था/भूगोल (9–20), इकाई 3: विज्ञान/स्वास्थ्य/ICT व शिक्षा तकनीक (21–30)।</li>
+<li><strong>मार्किंग नियम:</strong> सही उत्तर पर <strong>+3 अंक</strong> और गलत उत्तर पर <strong>−1 अंक</strong> काटा जाएगा। अनुत्तरित प्रश्न के 0 अंक होंगे।</li>
+<li><strong>समीक्षा नियम:</strong> उत्तर चुनकर <em>"Mark for Review &amp; Next"</em> करने पर वह मूल्यांकन में गिना जाएगा।</li>
+<li><strong>ऑटो-सबमिट:</strong> 30:00 मिनट पूरे होने पर परीक्षा स्वतः सबमिट होकर विस्तृत व्याख्या दिखाएगी।</li>
+</ul>
+</div>
+<div>
+<h2 class="section-heading">प्रश्न पैलेट संकेत (CBT Color Legend)</h2>
+<div class="legend-list">
+<div class="legend-item"><span class="q-badge st-not-visited">1</span><span><strong>Not Visited:</strong> प्रश्न अभी नहीं देखा है।</span></div>
+<div class="legend-item"><span class="q-badge st-not-answered">2</span><span><strong>Not Answered:</strong> देखा है पर उत्तर नहीं दिया।</span></div>
+<div class="legend-item"><span class="q-badge st-answered">3</span><span><strong>Answered:</strong> उत्तर सहेज दिया है।</span></div>
+<div class="legend-item"><span class="q-badge st-marked">4</span><span><strong>Marked for Review:</strong> बिना उत्तर समीक्षा चिह्नित।</span></div>
+<div class="legend-item"><span class="q-badge st-answered-marked">5</span><span><strong>Answered &amp; Marked:</strong> उत्तर सहित समीक्षा चिह्नित (मान्य)।</span></div>
+</div>
+</div>
+</div>
+<div class="start-box">
+<div class="name-input-group"><label for="candidateNameInput">अभ्यर्थी का नाम (वैकल्पिक):</label><input id="candidateNameInput" type="text" maxlength="40" placeholder="अपना नाम लिखें"></div>
+<div><label class="agree-label"><input id="agreeCheckbox" type="checkbox"><span>मैंने सभी निर्देश व निगेटिव मार्किंग (+3 / −1) के नियम पढ़ लिए हैं।</span></label></div>
+<button id="startExamBtn" type="button" class="btn btn-success" disabled>परीक्षा शुरू करें (Start CBT Test) ▶</button>
+</div>
+</section>
+<section id="screenExam" class="hidden">
+<div class="unit-tabs" id="unitTabs">
+<button type="button" class="unit-tab active" data-unit="1">इकाई 1: समसामयिक (1–8)</button>
+<button type="button" class="unit-tab" data-unit="2">इकाई 2: इतिहास/संविधान/भूगोल (9–20)</button>
+<button type="button" class="unit-tab" data-unit="3">इकाई 3: विज्ञान/स्वास्थ्य/ICT (21–30)</button>
+</div>
+<div class="cbt-workspace">
+<div class="question-panel">
+<div class="q-topbar">
+<div><span id="qNumberBadge" class="q-number-badge">प्रश्न 1 / 30</span> <span id="qUnitTag" class="q-unit-tag">इकाई 1</span></div>
+<span class="q-marks-tag">सही: +3.0 | गलत: −1.0</span>
+</div>
+<div class="q-body"><p id="qText" class="q-text"></p><div id="optionsContainer" class="options-list"></div></div>
+<div class="q-actions">
+<div class="q-actions-left"><button id="prevBtn" type="button" class="btn btn-outline">◀ पिछला</button><button id="clearBtn" type="button" class="btn btn-outline">उत्तर हटाएँ</button></div>
+<div class="q-actions-right"><button id="markNextBtn" type="button" class="btn btn-purple">समीक्षा चिह्नित व अगला</button><button id="saveNextBtn" type="button" class="btn btn-primary">सहेजें व अगला ▶</button></div>
+</div>
+</div>
+<aside class="palette-panel">
+<h3 class="palette-title">प्रश्न पैलेट (Question Palette)</h3>
+<div class="palette-counts">
+<div class="p-count-box"><span id="cntAnswered" class="q-badge st-answered p-count-num">0</span><span>Answered</span></div>
+<div class="p-count-box"><span id="cntNotAnswered" class="q-badge st-not-answered p-count-num">0</span><span>Not Ans</span></div>
+<div class="p-count-box"><span id="cntMarked" class="q-badge st-marked p-count-num">0</span><span>Review</span></div>
+<div class="p-count-box"><span id="cntNotVisited" class="q-badge st-not-visited p-count-num">30</span><span>Not Visited</span></div>
+</div>
+<div id="paletteGrid" class="palette-grid"></div>
+<button id="paletteSubmitBtn" type="button" class="btn btn-danger" style="width:100%">परीक्षा सबमिट करें (Submit)</button>
+</aside>
+</div>
+</section>
+<section id="screenResult" class="hidden">
+<div id="timeUpBanner" class="card hidden" style="background:var(--amber-bg);border-color:#f59e0b;margin-bottom:12px;padding:12px 16px"><strong>⏱ समय समाप्त!</strong> 30 मिनट पूरे होने पर परीक्षा स्वतः सबमिट हो गई है।</div>
+<div class="result-hero">
+<div class="score-box">
+<div id="resCandidateLine" style="font-size:.89rem;color:#dbeafe;margin-bottom:6px"></div>
+<div id="resScoreBig" class="score-big">0 / 90</div>
+<div id="resPercentSub" class="score-sub">प्रतिशत: 0.0% | समय: 00:00</div>
+<div id="resRemarkPill" class="remark-pill">परिणाम विश्लेषण</div>
+</div>
+<div class="card">
+<div class="metrics-grid">
+<div class="metric-card"><div id="mCorrect" class="metric-val" style="color:var(--green)">0</div><div class="metric-lbl">सही (+3)</div></div>
+<div class="metric-card"><div id="mWrong" class="metric-val" style="color:var(--red)">0</div><div class="metric-lbl">गलत (−1)</div></div>
+<div class="metric-card"><div id="mSkipped" class="metric-val" style="color:var(--muted)">0</div><div class="metric-lbl">छोड़े (0)</div></div>
+<div class="metric-card"><div id="mAttempted" class="metric-val" style="color:var(--primary)">0 / 30</div><div class="metric-lbl">प्रयास</div></div>
+<div class="metric-card"><div id="mAccuracy" class="metric-val" style="color:var(--accent)">0%</div><div class="metric-lbl">सटीकता</div></div>
+<div class="metric-card"><div id="mTimeTaken" class="metric-val" style="color:var(--purple)">00:00</div><div class="metric-lbl">समय लिया</div></div>
+</div>
+<table class="unit-table"><thead><tr><th>सिलेबस इकाई</th><th>प्रश्न</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>प्राप्त अंक</th></tr></thead><tbody id="unitResultBody"></tbody></table>
+</div>
+</div>
+<div class="card">
+<div class="review-toolbar">
+<div class="filter-pills no-print" id="filterPills">
+<button type="button" class="filter-pill active" data-filter="all">सभी (30)</button>
+<button type="button" class="filter-pill" data-filter="correct">सही</button>
+<button type="button" class="filter-pill" data-filter="wrong">गलत</button>
+<button type="button" class="filter-pill" data-filter="skip">छोड़े गए</button>
+</div>
+<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+<button id="printResultBtn" type="button" class="btn btn-outline">🖨 प्रिंट / PDF</button>
+<button id="retakeBtn" type="button" class="btn btn-primary">↻ पुनः परीक्षा दें</button>
+</div>
+</div>
+<div id="solutionsContainer"></div>
+</div>
+</section>
+</div>
+<div id="submitModal" class="modal-backdrop hidden">
+<div class="modal-box">
+<h3>क्या आप परीक्षा सबमिट करना चाहते हैं?</h3>
+<p style="margin:0;font-size:.89rem;color:var(--muted)">सबमिट करने के बाद उत्तर बदले नहीं जा सकेंगे:</p>
+<div class="modal-stats">
+<div class="modal-stat-row"><strong>उत्तर दिए गए:</strong> <span id="modAnswered">0</span></div>
+<div class="modal-stat-row"><strong>अनुत्तरित / छोड़े:</strong> <span id="modUnattempted">0</span></div>
+<div class="modal-stat-row"><strong>समीक्षा चिह्नित:</strong> <span id="modMarked">0</span></div>
+<div class="modal-stat-row"><strong>शेष समय:</strong> <span id="modTimeLeft">30:00</span></div>
+</div>
+<div class="modal-actions">
+<button id="cancelSubmitBtn" type="button" class="btn btn-outline">परीक्षा जारी रखें</button>
+<button id="confirmSubmitBtn" type="button" class="btn btn-danger">अंतिम सबमिट करें</button>
+</div>
+</div>
+</div>
+<script>(function(){
+"use strict";
+var UNIT_NAMES={1:"इकाई 1: समसामयिक घटनाएँ",2:"इकाई 2: इतिहास, संविधान, अर्थव्यवस्था व भूगोल",3:"इकाई 3: सामान्य विज्ञान, स्वास्थ्य, ICT व शिक्षा तकनीक"};
+var OPT_KEYS=["A","B","C","D"];
+var TOTAL_SECONDS=30*60;
+var QUESTIONS=[{"id":1,"unit":1,"q":"उत्तर प्रदेश सरकार द्वारा कला, साहित्य, विज्ञान एवं समाज सेवा में उत्कृष्ट योगदान हेतु दिए जाने वाले 'उत्तर प्रदेश गौरव सम्मान' के अंतर्गत कितनी पुरस्कार राशि प्रदान की जाती है?","opts":["₹5 लाख","₹11 लाख","₹8 लाख","₹15 लाख"],"ans":1,"exp":"उत्तर प्रदेश सरकार द्वारा प्रदान किए जाने वाले 'उत्तर प्रदेश गौरव सम्मान' के अंतर्गत ₹11 लाख की पुरस्कार राशि दी जाती है (जबकि हिंदी संस्थान का भारत भारती सम्मान ₹8 लाख का होता है)।"},{"id":2,"unit":1,"q":"वर्ष 2026 में 'पद्म विभूषण' से सम्मानित उत्तर प्रदेश की प्रख्यात शास्त्रीय संगीतकार डॉ. एन. राजम किस वाद्ययंत्र के वादन के लिए विश्वप्रसिद्ध हैं?","opts":["सितार","बाँसुरी","वायलिन","तबला"],"ans":2,"exp":"बनारस (उत्तर प्रदेश) से संबंधित प्रसिद्ध हिंदुस्तानी शास्त्रीय संगीतकार डॉ. एन. राजम को वायलिन वादन (कला क्षेत्र) में विशिष्ट योगदान हेतु 2026 में पद्म विभूषण प्रदान किया गया।"},{"id":3,"unit":1,"q":"राष्ट्रीय ई-गवर्नेंस पुरस्कारों के अंतर्गत उत्तर प्रदेश को 'पंचायत उन्नति सूचकांक' (PAI) में उत्कृष्ट प्रदर्शन के लिए कौन-सा पुरस्कार प्राप्त हुआ है?","opts":["स्वर्ण पुरस्कार (PAI Gold Award)","रजत पुरस्कार","कांस्य पुरस्कार","विशेष जूरी पुरस्कार"],"ans":0,"exp":"उत्तर प्रदेश को पंचायत उन्नति सूचकांक (PAI) के अंतर्गत राष्ट्रीय ई-गवर्नेंस स्वर्ण पुरस्कार (PAI Gold Award) प्रदान किया गया है।"},{"id":4,"unit":1,"q":"वर्ष 2026 में भारत ने किस पड़ोसी देश के साथ संयुक्त रूप से 'ICC पुरुष T20 विश्व कप 2026' की सह-मेजबानी की?","opts":["बांग्लादेश","नेपाल","अफगानिस्तान","श्रीलंका"],"ans":3,"exp":"2026 ICC पुरुष T20 विश्व कप की सह-मेजबानी भारत और श्रीलंका द्वारा की गई, जिसके फाइनल में भारत ने न्यूज़ीलैंड को हराकर खिताब जीता।"},{"id":5,"unit":1,"q":"दुबई में खेले गए 'ICC चैंपियंस ट्रॉफी 2025' के फाइनल मुकाबले में 'प्लेयर ऑफ द मैच' (Player of the Match) का खिताब किस भारतीय खिलाड़ी को मिला?","opts":["विराट कोहली","रोहित शर्मा","शुभमन गिल","कुलदीप यादव"],"ans":1,"exp":"ICC चैंपियंस ट्रॉफी 2025 के फाइनल में भारत ने न्यूज़ीलैंड को हराया और कप्तान रोहित शर्मा को 'प्लेयर ऑफ द मैच' चुना गया।"},{"id":6,"unit":1,"q":"वर्ष 2025 में 17वाँ ब्रिक्स (BRICS) शिखर सम्मेलन किस देश के रियो डी जनेरियो शहर में आयोजित किया गया?","opts":["ब्राज़ील","दक्षिण अफ्रीका","रूस","चीन"],"ans":0,"exp":"17वाँ ब्रिक्स शिखर सम्मेलन वर्ष 2025 में ब्राज़ील के रियो डी जनेरियो में आयोजित हुआ था (जबकि 18वाँ ब्रिक्स शिखर सम्मेलन सितंबर 2026 में नई दिल्ली में हुआ)।"},{"id":7,"unit":1,"q":"भारत में प्रतिवर्ष 'राष्ट्रीय हिंदी दिवस' किस तिथि को मनाया जाता है?","opts":["10 जनवरी","5 सितंबर","14 सितंबर","26 नवंबर"],"ans":2,"exp":"14 सितंबर 1949 को संविधान सभा द्वारा हिंदी को राजभाषा के रूप में स्वीकार किए जाने की स्मृति में प्रतिवर्ष 14 सितंबर को राष्ट्रीय हिंदी दिवस मनाया जाता है।"},{"id":8,"unit":1,"q":"वर्ष 2026 में आयोजित 20वें एशियाई खेलों (आइची-नागोया) में चर्चित भारतीय खिलाड़ी गुलवीर सिंह किस खेल से संबंधित हैं?","opts":["मुक्केबाजी","निशानेबाजी","कुश्ती","एथलेटिक्स"],"ans":3,"exp":"गुलवीर सिंह भारत के प्रमुख एथलीट (लंबी दूरी के धावक) हैं, जिन्होंने 20वें एशियाई खेलों (2026) में उत्कृष्ट प्रदर्शन किया।"},{"id":9,"unit":2,"q":"सिंधु घाटी सभ्यता का प्रसिद्ध बंदरगाह नगर (गोदीवाड़ा / Dockyard) 'लोथल' वर्तमान भारत के किस राज्य में स्थित है?","opts":["गुजरात","राजस्थान","हरियाणा","पंजाब"],"ans":0,"exp":"सिंधु घाटी सभ्यता का प्रमुख बंदरगाह नगर लोथल गुजरात राज्य में भोगवा नदी के तट पर स्थित है।"},{"id":10,"unit":2,"q":"जैन धर्म के 24वें एवं अंतिम तीर्थंकर भगवान महावीर का जन्म वैशाली के निकट किस स्थान पर हुआ था?","opts":["लुंबिनी","पावापुरी","कुंडग्राम","सारनाथ"],"ans":2,"exp":"भगवान महावीर का जन्म वैशाली के निकट कुंडग्राम में हुआ था तथा उन्हें पावापुरी में निर्वाण प्राप्त हुआ था।"},{"id":11,"unit":2,"q":"सम्राट अशोक ने अपने राज्याभिषेक के आठवें वर्ष (261 ईसा पूर्व) में कौन-सा प्रसिद्ध युद्ध लड़ा था, जिसके पश्चात् उन्होंने 'धम्म विजय' की नीति अपनाई?","opts":["हाइडेस्पीज का युद्ध","कलिंग युद्ध","तराइन का युद्ध","दशराज्ञ युद्ध"],"ans":1,"exp":"261 ईसा पूर्व के कलिंग युद्ध के भीषण रक्तपात से द्रवित होकर सम्राट अशोक ने युद्ध नीति त्यागकर धम्म विजय का मार्ग अपनाया।"},{"id":12,"unit":2,"q":"निर्गुण भक्ति धारा के प्रमुख संत कवि कबीरदास का जन्म एवं मुख्य कार्यक्षेत्र उत्तर प्रदेश के किस प्रसिद्ध नगर से संबंधित है?","opts":["मथुरा","अयोध्या","चित्रकूट","वाराणसी (काशी)"],"ans":3,"exp":"संत कबीरदास का जन्म वाराणसी (काशी) के लहरतारा क्षेत्र में माना जाता है और उनकी वाणी का संकलन 'बीजक' कहलाता है।"},{"id":13,"unit":2,"q":"1857 के प्रथम भारतीय स्वतंत्रता संग्राम के दौरान झाँसी में क्रांतिकारियों का नेतृत्व किस वीरांगना ने किया था?","opts":["रानी लक्ष्मीबाई","बेगम हजरत महल","रानी अवंतीबाई","झलकारी बाई"],"ans":0,"exp":"1857 की क्रांति में झाँसी से विद्रोह का नेतृत्व रानी लक्ष्मीबाई ने किया था और वे अंग्रेजों से लड़ते हुए वीरगति को प्राप्त हुईं।"},{"id":14,"unit":2,"q":"वर्ष 1873 में महाराष्ट्र में 'सत्यशोधक समाज' की स्थापना किस प्रसिद्ध समाज सुधारक ने की थी?","opts":["गोपाल कृष्ण गोखले","ईश्वर चंद्र विद्यासागर","ज्योतिबा फुले","महादेव गोविंद रानाडे"],"ans":2,"exp":"महात्मा ज्योतिबा फुले ने सामाजिक समानता और वंचित वर्गों के उत्थान हेतु वर्ष 1873 में 'सत्यशोधक समाज' की स्थापना की तथा 'गुलामगिरी' पुस्तक लिखी।"},{"id":15,"unit":2,"q":"भारतीय संविधान के किस अनुच्छेद में 'विधि के समक्ष समता' (Equality before Law) के मौलिक अधिकार का प्रावधान किया गया है?","opts":["अनुच्छेद 12","अनुच्छेद 14","अनुच्छेद 19","अनुच्छेद 21"],"ans":1,"exp":"भारतीय संविधान के भाग-3 के अंतर्गत अनुच्छेद 14 नागरिकों और व्यक्तियों को 'विधि के समक्ष समता' एवं 'विधियों का समान संरक्षण' प्रदान करता है।"},{"id":16,"unit":2,"q":"भारतीय संविधान के अनुसार भारत के राष्ट्रपति पद का चुनाव लड़ने के लिए न्यूनतम आयु सीमा कितनी निर्धारित है?","opts":["25 वर्ष","30 वर्ष","21 वर्ष","35 वर्ष"],"ans":3,"exp":"संविधान के अनुच्छेद 58 के अनुसार भारत के राष्ट्रपति पद का उम्मीदवार होने के लिए व्यक्ति की न्यूनतम आयु 35 वर्ष पूर्ण होनी चाहिए।"},{"id":17,"unit":2,"q":"भारतीय संविधान के किस संशोधन अधिनियम द्वारा 'पंचायती राज व्यवस्था' को संवैधानिक दर्जा प्रदान किया गया?","opts":["42वाँ संशोधन","44वाँ संशोधन","73वाँ संशोधन","86वाँ संशोधन"],"ans":2,"exp":"73वें संविधान संशोधन अधिनियम, 1992 द्वारा संविधान में भाग IX और 11वीं अनुसूची जोड़कर पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया गया।"},{"id":18,"unit":2,"q":"भारत में कृषि एवं ग्रामीण विकास के लिए पुनर्वित्त प्रदान करने वाली शीर्ष संस्था 'नाबार्ड' (NABARD) की स्थापना किस वर्ष हुई थी?","opts":["1982","1969","1975","1991"],"ans":0,"exp":"राष्ट्रीय कृषि और ग्रामीण विकास बैंक (NABARD) की स्थापना 12 जुलाई 1982 को शिवरामन समिति की सिफारिश पर की गई थी।"},{"id":19,"unit":2,"q":"भारत में स्थित हिमालय की प्रसिद्ध ऊँची पर्वत चोटी 'कंचनजंघा' किस राज्य में स्थित है?","opts":["उत्तराखंड","सिक्किम","हिमाचल प्रदेश","अरुणाचल प्रदेश"],"ans":1,"exp":"विश्व की तीसरी सबसे ऊँची चोटी कंचनजंघा (8,586 मीटर) भारत के सिक्किम राज्य और नेपाल की सीमा पर स्थित है।"},{"id":20,"unit":2,"q":"उत्तर प्रदेश के पर्यटन विभाग द्वारा प्रतिवर्ष प्रसिद्ध कला, शिल्प एवं सांस्कृतिक उत्सव 'ताज महोत्सव' किस शहर में आयोजित किया जाता है?","opts":["लखनऊ","वाराणसी","मथुरा","आगरा"],"ans":3,"exp":"उत्तर प्रदेश की हस्तकला, संस्कृति और व्यंजनों को प्रदर्शित करने वाला 'ताज महोत्सव' प्रतिवर्ष फरवरी माह में आगरा (शिल्पग्राम) में आयोजित होता है।"},{"id":21,"unit":3,"q":"भूकंप की तीव्रता और भूकंपीय तरंगों को मापने एवं अभिलेखित करने के लिए किस वैज्ञानिक उपकरण का उपयोग किया जाता है?","opts":["बैरोमीटर","सिस्मोग्राफ","हाइग्रोमीटर","एनीमोमीटर"],"ans":1,"exp":"सिस्मोग्राफ (Seismograph / भूकंपलेखी) भूकंप के दौरान उत्पन्न भूकंपीय तरंगों को मापने और रिकॉर्ड करने का यंत्र है।"},{"id":22,"unit":3,"q":"ध्वनि की प्रबलता या तीव्रता (Loudness/Intensity) को मापने की मानक इकाई क्या होती है?","opts":["डेसिबल (dB)","हर्ट्ज़ (Hz)","जूल (J)","वॉट (W)"],"ans":0,"exp":"ध्वनि की तीव्रता को डेसिबल (Decibel - dB) में मापा जाता है, जबकि ध्वनि की आवृत्ति का मात्रक हर्ट्ज़ (Hz) होता है।"},{"id":23,"unit":3,"q":"रसोईघर में प्रयुक्त होने वाले 'बेकिंग सोडा' (खाने का सोडा) का रासायनिक नाम क्या है?","opts":["सोडियम कार्बोनेट","कैल्शियम कार्बोनेट","सोडियम बाइकार्बोनेट","सोडियम क्लोराइड"],"ans":2,"exp":"बेकिंग सोडा का रासायनिक नाम सोडियम बाइकार्बोनेट (या सोडियम हाइड्रोजन कार्बोनेट) है और इसका रासायनिक सूत्र NaHCO₃ होता है।"},{"id":24,"unit":3,"q":"सामान्य कमरे के तापमान पर द्रव (Liquid) अवस्था में पाई जाने वाली एकमात्र धातु निम्नलिखित में से कौन-सी है?","opts":["सोडियम","ताँबा","एल्युमिनियम","पारा (मरकरी)"],"ans":3,"exp":"पारा (Mercury - Hg) एकमात्र ऐसी धातु है जो सामान्य कमरे के तापमान पर द्रव अवस्था में पाई जाती है।"},{"id":25,"unit":3,"q":"कोशिका के किस अंगक (Cell Organelle) को ऊर्जा (ATP) उत्पादन करने के कारण 'कोशिका का पावरहाउस' कहा जाता है?","opts":["लाइसोसोम","माइटोकॉन्ड्रिया","राइबोसोम","गॉल्जीकाय"],"ans":1,"exp":"माइटोकॉन्ड्रिया कोशिकीय श्वसन के माध्यम से ATP के रूप में ऊर्जा उत्पन्न करता है, इसलिए इसे 'कोशिका का पावरहाउस' (ऊर्जा गृह) कहते हैं।"},{"id":26,"unit":3,"q":"मानव रक्त में पाई जाने वाली कौन-सी कोशिकाएँ शरीर में प्रवेश करने वाले रोगाणुओं से लड़कर प्रतिरक्षा (Immunity) प्रदान करती हैं?","opts":["श्वेत रक्त कणिकाएँ (WBC)","लाल रक्त कणिकाएँ (RBC)","प्लेटलेट्स","एल्वियोली"],"ans":0,"exp":"श्वेत रक्त कणिकाएँ (White Blood Cells / ल्यूकोसाइट्स) शरीर की प्रतिरक्षा प्रणाली का मुख्य हिस्सा हैं, जो संक्रमण और रोगजनकों से शरीर की रक्षा करती हैं।"},{"id":27,"unit":3,"q":"निम्नलिखित में से 'जल में घुलनशील' (Water-soluble) विटामिनों का सही युग्म कौन-सा है?","opts":["विटामिन A और D","विटामिन E और K","विटामिन B और C","विटामिन D और K"],"ans":2,"exp":"विटामिन B (कॉम्प्लेक्स) और विटामिन C जल में घुलनशील होते हैं, जबकि विटामिन A, D, E और K वसा (Fat) में घुलनशील होते हैं।"},{"id":28,"unit":3,"q":"कंप्यूटर के विकास की किस पीढ़ी में मुख्य इलेक्ट्रॉनिक घटक के रूप में 'वैक्यूम ट्यूब' (निर्वात नलिका) का प्रयोग किया गया था?","opts":["प्रथम पीढ़ी","द्वितीय पीढ़ी","तृतीय पीढ़ी","चतुर्थ पीढ़ी"],"ans":0,"exp":"प्रथम पीढ़ी के कंप्यूटरों (जैसे ENIAC) में वैक्यूम ट्यूब का उपयोग किया जाता था, जबकि द्वितीय पीढ़ी में ट्रांजिस्टर और तृतीय में IC का उपयोग हुआ।"},{"id":29,"unit":3,"q":"MS Word या किसी कंप्यूटर सॉफ्टवेयर में संपूर्ण टेक्स्ट या सभी फाइलों को एक साथ चुनने (Select All) के लिए किस कीबोर्ड शॉर्टकट का प्रयोग किया जाता है?","opts":["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + A"],"ans":3,"exp":"कंप्यूटर में 'Ctrl + A' शॉर्टकट का उपयोग किसी दस्तावेज के पूरे टेक्स्ट या फोल्डर की सभी फाइलों को एक साथ चुनने (Select All) के लिए किया जाता है।"},{"id":30,"unit":3,"q":"राष्ट्रीय शिक्षा नीति (NEP) 2020 के अंतर्गत उच्च शिक्षा में छात्रों के शैक्षणिक क्रेडिट को डिजिटल रूप से संचित करने हेतु स्थापित 'ABC' का पूर्ण रूप क्या है?","opts":["Academic Board of Certification","All India Book Center","Academic Bank of Credits","Automated Assessment Bank"],"ans":2,"exp":"ABC (Academic Bank of Credits) एक राष्ट्रीय स्तर की डिजिटल सुविधा है, जो छात्रों द्वारा विभिन्न उच्च शिक्षण संस्थानों से अर्जित क्रेडिट को संचित एवं स्थानांतरित करने की अनुमति देती है।"}];
+var state={candidateName:"अभ्यर्थी",currentIdx:0,answers:[],visited:[],marked:[],secondsLeft:TOTAL_SECONDS,timerId:null,submitted:false,timeUp:false,filter:"all"};
+var el=function(id){return document.getElementById(id)};
+var screenIntro=el("screenIntro"),screenExam=el("screenExam"),screenResult=el("screenResult"),hdrCandidate=el("hdrCandidate"),hdrTimer=el("hdrTimer"),hdrSubmitBtn=el("hdrSubmitBtn"),candidateNameInput=el("candidateNameInput"),agreeCheckbox=el("agreeCheckbox"),startExamBtn=el("startExamBtn"),unitTabs=el("unitTabs"),qNumberBadge=el("qNumberBadge"),qUnitTag=el("qUnitTag"),qText=el("qText"),optionsContainer=el("optionsContainer"),prevBtn=el("prevBtn"),clearBtn=el("clearBtn"),markNextBtn=el("markNextBtn"),saveNextBtn=el("saveNextBtn"),cntAnswered=el("cntAnswered"),cntNotAnswered=el("cntNotAnswered"),cntMarked=el("cntMarked"),cntNotVisited=el("cntNotVisited"),paletteGrid=el("paletteGrid"),paletteSubmitBtn=el("paletteSubmitBtn"),submitModal=el("submitModal"),modAnswered=el("modAnswered"),modUnattempted=el("modUnattempted"),modMarked=el("modMarked"),modTimeLeft=el("modTimeLeft"),cancelSubmitBtn=el("cancelSubmitBtn"),confirmSubmitBtn=el("confirmSubmitBtn"),timeUpBanner=el("timeUpBanner"),resCandidateLine=el("resCandidateLine"),resScoreBig=el("resScoreBig"),resPercentSub=el("resPercentSub"),resRemarkPill=el("resRemarkPill"),mCorrect=el("mCorrect"),mWrong=el("mWrong"),mSkipped=el("mSkipped"),mAttempted=el("mAttempted"),mAccuracy=el("mAccuracy"),mTimeTaken=el("mTimeTaken"),unitResultBody=el("unitResultBody"),filterPills=el("filterPills"),solutionsContainer=el("solutionsContainer"),printResultBtn=el("printResultBtn"),retakeBtn=el("retakeBtn");
+function pad2(n){return n<10?"0"+n:String(n)}
+function formatTime(s){var x=Math.max(0,s);return pad2(Math.floor(x/60))+":"+pad2(x%60)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function resetState(){var n=QUESTIONS.length;state.currentIdx=0;state.answers=new Array(n);state.visited=new Array(n);state.marked=new Array(n);for(var i=0;i<n;i++){state.answers[i]=null;state.visited[i]=false;state.marked[i]=false}state.secondsLeft=TOTAL_SECONDS;state.submitted=false;state.timeUp=false;state.filter="all";if(state.timerId!==null){clearInterval(state.timerId);state.timerId=null}}
+function stCls(i){if(!state.visited[i])return"st-not-visited";var a=state.answers[i]!==null,m=state.marked[i];if(a&&m)return"st-answered-marked";if(m)return"st-marked";if(a)return"st-answered";return"st-not-answered"}
+function renderPalette(){var a=0,na=0,m=0,nv=0,html="";for(var i=0;i<QUESTIONS.length;i++){var hasA=state.answers[i]!==null,isM=state.marked[i],isV=state.visited[i];if(!isV)nv++;else if(hasA&&!isM)a++;else if(isM)m++;else na++;html+='<button type="button" class="q-badge p-btn '+stCls(i)+(i===state.currentIdx?" current-q":"")+'" data-qidx="'+i+'">'+(i+1)+"</button>"}cntAnswered.textContent=a;cntNotAnswered.textContent=na;cntMarked.textContent=m;cntNotVisited.textContent=nv;paletteGrid.innerHTML=html}
+function renderQuestion(){var idx=state.currentIdx;state.visited[idx]=true;var item=QUESTIONS[idx];qNumberBadge.textContent="प्रश्न "+(idx+1)+" / "+QUESTIONS.length;qUnitTag.textContent=UNIT_NAMES[item.unit];qText.textContent=(idx+1)+". "+item.q;var btns=unitTabs.querySelectorAll(".unit-tab");for(var t=0;t<btns.length;t++){btns[t].classList.toggle("active",Number(btns[t].getAttribute("data-unit"))===item.unit)}var sel=state.answers[idx],oh="";for(var i=0;i<item.opts.length;i++){var isS=sel===i;oh+='<label class="option-card'+(isS?" selected":"")+'"><input type="radio" name="cbtOption" value="'+i+'"'+(isS?" checked":"")+'><span class="option-label-key">('+OPT_KEYS[i]+")</span><span>"+esc(item.opts[i])+"</span></label>"}optionsContainer.innerHTML=oh;prevBtn.disabled=idx===0;saveNextBtn.textContent=idx===QUESTIONS.length-1?"सहेजें (Save Last)":"सहेजें व अगला (Save & Next) ▶";renderPalette()}
+function updateTimer(){hdrTimer.textContent="⏱ "+formatTime(state.secondsLeft);hdrTimer.classList.remove("warning","danger");if(state.secondsLeft<=120)hdrTimer.classList.add("danger");else if(state.secondsLeft<=300)hdrTimer.classList.add("warning")}
+function startTimer(){updateTimer();state.timerId=setInterval(function(){state.secondsLeft--;if(state.secondsLeft<=0){state.secondsLeft=0;updateTimer();clearInterval(state.timerId);state.timerId=null;state.timeUp=true;finalizeExam();return}updateTimer()},1000)}
+function openSubmitModal(){var a=0,m=0;for(var i=0;i<QUESTIONS.length;i++){if(state.answers[i]!==null)a++;if(state.marked[i])m++}modAnswered.textContent=a;modUnattempted.textContent=QUESTIONS.length-a;modMarked.textContent=m;modTimeLeft.textContent=formatTime(state.secondsLeft);submitModal.classList.remove("hidden")}
+function closeSubmitModal(){submitModal.classList.add("hidden")}
+function finalizeExam(){if(state.submitted)return;state.submitted=true;closeSubmitModal();if(state.timerId!==null){clearInterval(state.timerId);state.timerId=null}screenExam.classList.add("hidden");hdrTimer.classList.add("hidden");hdrSubmitBtn.classList.add("hidden");screenResult.classList.remove("hidden");timeUpBanner.classList.toggle("hidden",!state.timeUp);renderResults();window.scrollTo({top:0,behavior:"smooth"})}
+function renderResults(){var c=0,w=0,sk=0,us={1:{name:"इकाई 1: समसामयिक घटनाएँ",total:0,correct:0,wrong:0,skipped:0},2:{name:"इकाई 2: इतिहास, संविधान, अर्थव्यवस्था व भूगोल",total:0,correct:0,wrong:0,skipped:0},3:{name:"इकाई 3: विज्ञान, स्वास्थ्य, ICT व शिक्षा तकनीक",total:0,correct:0,wrong:0,skipped:0}};for(var i=0;i<QUESTIONS.length;i++){var it=QUESTIONS[i],ua=state.answers[i],st=us[it.unit];st.total++;if(ua===null){sk++;st.skipped++}else if(ua===it.ans){c++;st.correct++}else{w++;st.wrong++}}var sc=c*3-w,mx=QUESTIONS.length*3,pct=((sc/mx)*100).toFixed(1),att=c+w,acc=att>0?((c/att)*100).toFixed(1):"0.0",tu=formatTime(TOTAL_SECONDS-state.secondsLeft);resCandidateLine.textContent="अभ्यर्थी: "+state.candidateName+" | Easy Level — Set 6";resScoreBig.textContent=sc+" / "+mx;resPercentSub.textContent="प्रतिशत: "+pct+"% | समय लिया: "+tu;resRemarkPill.textContent=sc>=70?"🌟 उत्कृष्ट प्रदर्शन (Top Scorer ज़ोन)":(sc>=55?"👍 अच्छी तैयारी (थोड़ा और अभ्यास करें)":"📘 और रिवीजन की आवश्यकता है");mCorrect.textContent=c;mWrong.textContent=w;mSkipped.textContent=sk;mAttempted.textContent=att+" / "+QUESTIONS.length;mAccuracy.textContent=acc+"%";mTimeTaken.textContent=tu;var th="";for(var u=1;u<=3;u++){var s=us[u],usc=s.correct*3-s.wrong;th+="<tr><td>"+s.name+"</td><td>"+s.total+'</td><td style="color:var(--green);font-weight:700;">'+s.correct+'</td><td style="color:var(--red);font-weight:700;">'+s.wrong+"</td><td>"+s.skipped+"</td><td><strong>"+usc+" / "+(s.total*3)+"</strong></td></tr>"}unitResultBody.innerHTML=th;var ps=filterPills.querySelectorAll(".filter-pill");for(var p=0;p<ps.length;p++){var f=ps[p].getAttribute("data-filter");if(f==="all")ps[p].textContent="सभी ("+QUESTIONS.length+")";if(f==="correct")ps[p].textContent="सही ("+c+")";if(f==="wrong")ps[p].textContent="गलत ("+w+")";if(f==="skip")ps[p].textContent="छोड़े गए ("+sk+")"}renderSolutions()}
+function renderSolutions(){var html="",shown=0;for(var i=0;i<QUESTIONS.length;i++){var it=QUESTIONS[i],ua=state.answers[i],st=ua===null?"skip":(ua===it.ans?"correct":"wrong");if(state.filter!=="all"&&state.filter!==st)continue;shown++;var cc=st==="correct"?"chip-correct":(st==="wrong"?"chip-wrong":"chip-skip"),ct=st==="correct"?"सही उत्तर (+3)":(st==="wrong"?"गलत उत्तर (−1)":"छोड़ा गया (0)");html+='<div class="review-card"><div class="review-head"><span class="q-unit-tag">'+UNIT_NAMES[it.unit]+'</span><span class="status-chip '+cc+'">'+ct+'</span></div><div class="rev-q-text">'+(i+1)+". "+esc(it.q)+'</div><div class="rev-options">';for(var k=0;k<it.opts.length;k++){var oc="rev-opt",tg="";if(k===it.ans){oc+=" is-correct";tg=" ✓ [सही]"}else if(ua===k&&ua!==it.ans){oc+=" is-wrong";tg=" ✗ [आपका]"}html+='<div class="'+oc+'"><strong>('+OPT_KEYS[k]+")</strong> "+esc(it.opts[k])+tg+"</div>"}html+='</div><div class="exp-box"><strong>व्याख्या:</strong> '+esc(it.exp)+"</div></div>"}solutionsContainer.innerHTML=shown?html:'<p style="text-align:center;color:var(--muted);padding:20px;">इस श्रेणी में कोई प्रश्न नहीं है।</p>'}
+agreeCheckbox.addEventListener("change",function(){startExamBtn.disabled=!agreeCheckbox.checked});
+startExamBtn.addEventListener("click",function(){resetState();var rn=candidateNameInput.value.trim();state.candidateName=rn?rn:"अभ्यर्थी";hdrCandidate.textContent="अभ्यर्थी: "+state.candidateName;hdrCandidate.classList.remove("hidden");hdrTimer.classList.remove("hidden");hdrSubmitBtn.classList.remove("hidden");screenIntro.classList.add("hidden");screenResult.classList.add("hidden");screenExam.classList.remove("hidden");renderQuestion();startTimer();window.scrollTo({top:0,behavior:"smooth"})});
+optionsContainer.addEventListener("change",function(e){if(e.target&&e.target.name==="cbtOption"){state.answers[state.currentIdx]=Number(e.target.value);var cs=optionsContainer.querySelectorAll(".option-card");for(var i=0;i<cs.length;i++)cs[i].classList.toggle("selected",i===state.answers[state.currentIdx]);renderPalette()}});
+prevBtn.addEventListener("click",function(){if(state.currentIdx>0){state.currentIdx--;renderQuestion()}});
+clearBtn.addEventListener("click",function(){state.answers[state.currentIdx]=null;state.marked[state.currentIdx]=false;renderQuestion()});
+markNextBtn.addEventListener("click",function(){state.marked[state.currentIdx]=true;if(state.currentIdx<QUESTIONS.length-1)state.currentIdx++;renderQuestion()});
+saveNextBtn.addEventListener("click",function(){if(state.answers[state.currentIdx]!==null)state.marked[state.currentIdx]=false;if(state.currentIdx<QUESTIONS.length-1)state.currentIdx++;renderQuestion()});
+paletteGrid.addEventListener("click",function(e){var b=e.target.closest("[data-qidx]");if(b){state.currentIdx=Number(b.getAttribute("data-qidx"));renderQuestion()}});
+unitTabs.addEventListener("click",function(e){var t=e.target.closest("[data-unit]");if(!t)return;var u=Number(t.getAttribute("data-unit"));for(var i=0;i<QUESTIONS.length;i++){if(QUESTIONS[i].unit===u){state.currentIdx=i;renderQuestion();break}}});
+hdrSubmitBtn.addEventListener("click",openSubmitModal);
+paletteSubmitBtn.addEventListener("click",openSubmitModal);
+cancelSubmitBtn.addEventListener("click",closeSubmitModal);
+confirmSubmitBtn.addEventListener("click",finalizeExam);
+filterPills.addEventListener("click",function(e){var p=e.target.closest("[data-filter]");if(!p)return;state.filter=p.getAttribute("data-filter");var a=filterPills.querySelectorAll(".filter-pill");for(var i=0;i<a.length;i++)a[i].classList.toggle("active",a[i]===p);renderSolutions()});
+printResultBtn.addEventListener("click",function(){window.print()});
+retakeBtn.addEventListener("click",function(){resetState();screenResult.classList.add("hidden");hdrCandidate.classList.add("hidden");hdrTimer.classList.add("hidden");hdrSubmitBtn.classList.add("hidden");screenIntro.classList.remove("hidden");agreeCheckbox.checked=false;startExamBtn.disabled=true;window.scrollTo({top:0,behavior:"smooth"})});
+})();</script>
+</body>
+</html>

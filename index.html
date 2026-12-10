@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UP TGT 2026 (Advt. No. 07/2026) — Complete 20-Set GS &amp; GK CBT Portal</title>
+<title>UP TGT 2026 (Advt. No. 07/2026) — Complete 30-Set GS &amp; GK CBT Portal</title>
 <style>
   :root {
     --primary: #1a4b8c;
@@ -552,11 +552,11 @@
 
   <header class="exam-header">
     <div class="exam-title-wrap">
-      <h1 id="hdrTitle">UP TGT 2026 (Advt. No. 07/2026) — GS &amp; GK Complete 20-Set CBT Portal</h1>
+      <h1 id="hdrTitle">UP TGT 2026 (Advt. No. 07/2026) — GS &amp; GK Complete 30-Set CBT Portal</h1>
       <p id="hdrSubtitle">उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) नवीनतम सिलेबस आधारित अभ्यास पोर्टल</p>
     </div>
     <div class="header-meta">
-      <span id="hdrSummaryPill" class="candidate-pill">4 Levels · 20 Sets · 600 Questions</span>
+      <span id="hdrSummaryPill" class="candidate-pill">4 Levels · 30 Sets · 900 Questions</span>
       <span id="hdrCandidate" class="candidate-pill hidden">अभ्यर्थी: अतिथि</span>
       <span id="hdrTimer" class="timer-box hidden">⏱ 30:00</span>
       <button id="hdrExitBtn" type="button" class="btn btn-outline hidden no-print" style="padding:6px 11px;font-size:0.82rem;">Hub</button>
@@ -572,14 +572,14 @@
         <p>प्रत्येक सेट में आधिकारिक पैटर्न के अनुसार 30 प्रश्न (इकाई 1: 8, इकाई 2: 12, इकाई 3: 10) · 90 अंक · 30 मिनट · +3 / −1 Negative Marking</p>
       </div>
       <div id="hubAttemptBadge" class="candidate-pill" style="background:var(--primary-light);color:var(--primary-dark);border-color:#bfdbfe;">
-        सत्र में पूर्ण सेट: 0 / 20
+        सत्र में पूर्ण सेट: 0 / 30
       </div>
     </div>
 
     <div class="level-tabs" id="levelTabs">
       <button type="button" class="level-tab active" data-level="easy">
-        <span class="lt-title">🟢 Easy Level (5 Sets)</span>
-        <span class="lt-sub">150 बुनियादी व प्रत्यक्ष प्रश्न (NCERT + UP GK)</span>
+        <span class="lt-title">🟢 Easy Level (15 Sets)</span>
+        <span class="lt-sub">450 बुनियादी व प्रत्यक्ष प्रश्न (NCERT + UP GK)</span>
       </button>
       <button type="button" class="level-tab" data-level="medium">
         <span class="lt-title">🔵 Medium Level (5 Sets)</span>
@@ -601,7 +601,7 @@
   <!-- SCREEN 1: INSTRUCTIONS -->
   <section id="screenIntro" class="card hidden">
     <div class="top-nav-row no-print">
-      <button id="introBackHubBtn" type="button" class="btn btn-outline">← सभी 20 सेट्स पर जाएं (Back to Hub)</button>
+      <button id="introBackHubBtn" type="button" class="btn btn-outline">← सभी 30 सेट्स पर जाएं (Back to Hub)</button>
       <span id="introSetBadge" class="set-badge badge-easy">Easy Level — Set 1</span>
     </div>
 
@@ -748,7 +748,7 @@
           <button type="button" class="filter-pill" data-filter="skip">छोड़े गए</button>
         </div>
         <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="resBackHubBtn" type="button" class="btn btn-outline">← सभी 20 सेट्स (Hub)</button>
+          <button id="resBackHubBtn" type="button" class="btn btn-outline">← सभी 30 सेट्स (Hub)</button>
           <button id="printResultBtn" type="button" class="btn btn-outline">🖨 परिणाम प्रिंट / PDF</button>
           <button id="retakeBtn" type="button" class="btn btn-primary">↻ पुनः यही सेट दें</button>
           <button id="nextSetBtn" type="button" class="btn btn-success">अगला सेट शुरू करें ▶</button>
@@ -930,8 +930,12 @@
   }
 
   function renderHub() {
+    var totalSets = 0;
+    for (var l = 0; l < LEVEL_ORDER.length; l++) {
+      totalSets += (bank[LEVEL_ORDER[l]] || []).length;
+    }
     var completed = Object.keys(sessionScores).length;
-    hubAttemptBadge.textContent = "सत्र में पूर्ण सेट: " + completed + " / 20";
+    hubAttemptBadge.textContent = "सत्र में पूर्ण सेट: " + completed + " / " + totalSets;
 
     var tabs = levelTabs.querySelectorAll(".level-tab");
     for (var t = 0; t < tabs.length; t++) {
@@ -951,7 +955,7 @@
       html += "<div>";
       html += '<div class="set-card-head">';
       html += '<span class="set-badge ' + meta.badgeClass + '">' + esc(meta.label) + "</span>";
-      html += '<span style="font-size:0.8rem;color:var(--muted);font-weight:700;">Set ' + sObj.setNumber + " / 5</span>";
+      html += '<span style="font-size:0.8rem;color:var(--muted);font-weight:700;">Set ' + sObj.setNumber + " / " + sets.length + "</span>";
       html += "</div>";
       html += '<h3 class="set-title">' + esc(sObj.title) + "</h3>";
       html += '<div class="set-meta">30 प्रश्न · 90 अंक · 30 मिनट · +3 / −1<br>' + esc(meta.desc) + "</div>";
@@ -983,7 +987,7 @@
     screenResult.classList.add("hidden");
     screenHub.classList.remove("hidden");
 
-    hdrTitle.textContent = "UP TGT 2026 (Advt. No. 07/2026) — GS & GK Complete 20-Set CBT Portal";
+    hdrTitle.textContent = "UP TGT 2026 (Advt. No. 07/2026) — GS & GK Complete 30-Set CBT Portal";
     hdrSubtitle.textContent = "उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC) नवीनतम सिलेबस आधारित अभ्यास पोर्टल";
     hdrSummaryPill.classList.remove("hidden");
     hdrCandidate.classList.add("hidden");
